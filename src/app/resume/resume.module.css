@@ -38,6 +38,7 @@
 .journeyWrap {
   position: relative;
   isolation: isolate;
+  background-color: var(--bg);
 }
 .line {
   position: absolute;

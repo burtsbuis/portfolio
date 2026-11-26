@@ -469,8 +469,16 @@ textarea:focus-visible {
     transform: none;
   }
 }
+/* "backwards" fill: once the entrance finishes, nothing animated stays on the element. */
 .rise {
-  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* Animated blocks can be drawn as separate layers. Giving them the page color directly keeps
+   every browser from filling a transparent layer with its own default dark gray. */
+.rise,
+.reveal {
+  background-color: var(--bg);
 }
 .rise-2 {
   animation-delay: 0.12s;
