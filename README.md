@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# kelvinbui.vercel.app
 
-## Getting Started
+Kelvin Bui's personal site: case studies, resume, photo and film, fitness, and coffee.
 
-First, run the development server:
+Built with Next.js (App Router), hosted on Vercel, with Supabase and Gmail handling the contact form.
+
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # fill in what you have; the site runs without it
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| Homepage stats, case cards, side quests | `src/content/home.ts` |
+| Case study copy | `src/content/cases.ts` |
+| Resume, Polaroids along the line | `src/content/resume.ts` |
+| Gallery items (add a `vimeo` ID to embed a full film) | `src/content/gallery.ts` |
+| Email addresses, social links, resume PDF | `src/content/site.ts` |
+| Photos, clips, posters | `public/media/` |
+| Resume PDF | `public/files/Kelvin_Bui_Resume.pdf` |
+| Colors, type, buttons | `src/app/globals.css` (tokens at the top) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Contact form
 
-## Learn More
+`POST /api/contact` validates the message, saves it to Supabase, and emails it.
+Photo and video inquiries go to the production inbox; everything else to the main one.
 
-To learn more about Next.js, take a look at the following resources:
+1. **Supabase:** run `supabase/contact_messages.sql` in the SQL editor, then set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
+2. **Email:** turn on 2-Step Verification for the Gmail account, create an App Password, then set `GMAIL_USER` and `GMAIL_APP_PASSWORD`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Either one works on its own. With neither set, the form shows an error and asks people to email directly.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Motion and accessibility
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Videos load only near the viewport and play only while visible.
+- "Pause motion" in the top bar stops the logo strip, tape, videos, and scroll effects, and remembers the choice. `prefers-reduced-motion` is respected too.
+- Pop-ups close with the X, a click outside, or Escape, keep focus inside, and return it afterward.

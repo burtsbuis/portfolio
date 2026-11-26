@@ -1,0 +1,101 @@
+// Generated from the design canvas. Add a Vimeo ID to any film and the pop-up embeds the full film.
+export type GalleryItem = { type: "photo" | "film"; src: string; poster?: string; cat: string; title: string; ratio: string; vimeo?: string };
+
+export const GALLERY: GalleryItem[] = [
+  {
+    "type": "photo",
+    "src": "/media/photo-wedding.jpg",
+    "cat": "Wedding",
+    "title": "San Francisco City Hall",
+    "ratio": "2 / 3"
+  },
+  {
+    "type": "film",
+    "src": "/media/film-wedding.mp4",
+    "poster": "/media/film-wedding-poster.jpg",
+    "cat": "Wedding",
+    "title": "Branstina",
+    "ratio": "9 / 16",
+    "vimeo": ""
+  },
+  {
+    "type": "photo",
+    "src": "/media/photo-sports.jpg",
+    "cat": "Sports",
+    "title": "Club volleyball",
+    "ratio": "2 / 3"
+  },
+  {
+    "type": "film",
+    "src": "/media/film-drone.mp4",
+    "poster": "/media/film-drone-poster.jpg",
+    "cat": "Drone",
+    "title": "Iceland from above",
+    "ratio": "9 / 16",
+    "vimeo": ""
+  },
+  {
+    "type": "photo",
+    "src": "/media/photo-family.jpg",
+    "cat": "Family",
+    "title": "The Shah family",
+    "ratio": "3 / 2"
+  },
+  {
+    "type": "film",
+    "src": "/media/film-testimonial.mp4",
+    "poster": "/media/film-testimonial-poster.jpg",
+    "cat": "Testimonial",
+    "title": "Tash promo",
+    "ratio": "9 / 16",
+    "vimeo": ""
+  },
+  {
+    "type": "photo",
+    "src": "/media/photo-travel.jpg",
+    "cat": "Travel",
+    "title": "Trainspotting in Tokyo",
+    "ratio": "2 / 3"
+  },
+  {
+    "type": "film",
+    "src": "/media/film-motion.mp4",
+    "poster": "/media/film-motion-poster.jpg",
+    "cat": "Motion graphics",
+    "title": "Vector artwork",
+    "ratio": "16 / 9",
+    "vimeo": ""
+  },
+  {
+    "type": "film",
+    "src": "/media/film-travel.mp4",
+    "poster": "/media/film-travel-poster.jpg",
+    "cat": "Travel",
+    "title": "Somewhere in Japan",
+    "ratio": "9 / 16",
+    "vimeo": ""
+  },
+  {
+    "type": "photo",
+    "src": "/media/photo-headshot.jpg",
+    "cat": "Headshots",
+    "title": "Taylor at Next Level",
+    "ratio": "2 / 3"
+  },
+  {
+    "type": "photo",
+    "src": "/media/photo-pet.jpg",
+    "cat": "Pet",
+    "title": "Beauford",
+    "ratio": "3 / 2"
+  },
+  {
+    "type": "film",
+    "src": "/media/film-business.mp4",
+    "poster": "/media/film-business-poster.jpg",
+    "cat": "Business",
+    "title": "In-Hands overview",
+    "ratio": "9 / 16",
+    "vimeo": ""
+  }
+];
