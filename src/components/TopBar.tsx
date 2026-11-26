@@ -73,10 +73,10 @@ export default function TopBar() {
             <span className="motion-label-short">{motionOff ? 'Play' : 'Pause'}</span>
           </button>
           <div className="seg" role="group" aria-label="Color theme">
-            <button type="button" aria-label="Light mode" aria-pressed={!dark} onClick={() => pickTheme(false)}>
+            <button type="button" aria-label="Light mode" aria-pressed={!dark} onClick={() => pickTheme(!dark)}>
               {SUN}
             </button>
-            <button type="button" aria-label="Dark mode" aria-pressed={dark} onClick={() => pickTheme(true)}>
+            <button type="button" aria-label="Dark mode" aria-pressed={dark} onClick={() => pickTheme(!dark)}>
               {MOON}
             </button>
           </div>

@@ -423,6 +423,49 @@
   }
 }
 
+/* ---------- Desktop: section CTAs stick while you scroll ---------- */
+@media (min-width: 721px) {
+  /* Case studies: heading left, "View resume" right. The button's grid area spans the
+     whole section, so it stays pinned below the header until the last case study. */
+  .work {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+  }
+  .csHead {
+    display: contents;
+  }
+  .csHead .h2 {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    margin-bottom: 40px;
+  }
+  .csHead .stickyCta {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    z-index: 20;
+    /* line the button up with the bottom of the heading before it sticks */
+    margin-top: max(0px, calc(clamp(48px, 7vw, 112px) * 0.9 - 48px));
+  }
+  .cases {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* Side quests: the text column (title, copy, and CTAs) rides along beside the media. */
+@media (min-width: 1024px) {
+  .qText {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+    align-self: flex-start;
+  }
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 720px) {
   .logo {

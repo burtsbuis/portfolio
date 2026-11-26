@@ -63,9 +63,9 @@ export default function Home() {
         ))}
       </section>
 
-      <section id="work" className={styles.work}>
+      <section className={styles.work}>
         <div className={styles.csHead}>
-          <h2 className={styles.h2}>
+          <h2 id="work" className={styles.h2}>
             Case studies<span className="dot">.</span>
           </h2>
           <div className={styles.stickyCta}>
@@ -114,16 +114,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="side-quests" className={styles.quests}>
+      <section className={styles.quests}>
         <div className={styles.questsHead}>
-          <h2 className={styles.h2}>
+          <h2 id="side-quests" className={styles.h2}>
             Side quests<span className="dot">.</span>
           </h2>
           <p>What I do when I’m not growing pipelines.</p>
         </div>
         <div className={styles.questList}>
           {QUESTS.map((q) => (
-            <article key={q.n} className={styles.qRow}>
+            <article key={q.n} className={`reveal ${styles.qRow}`}>
               <div className={styles.qText}>
                 <div className={styles.qTags}>
                   <span className={styles.qN}>{q.n}</span>

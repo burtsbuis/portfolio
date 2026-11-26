@@ -2,12 +2,24 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NAV } from '@/content/site';
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const ref = useRef<HTMLElement>(null);
+
+  // Sticky bars below the header (gallery filters, section CTAs) sit flush against it.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      if (!el.classList.contains('menu-open')) document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -23,7 +35,7 @@ export default function SiteHeader() {
     (href === '/#side-quests' && pathname === '/gallery');
 
   return (
-    <header className="site-header">
+    <header ref={ref} className={open ? 'site-header menu-open' : 'site-header'}>
       <Link href="/" className="brand" onClick={() => setOpen(false)}>
         Kelvin Bui<span className="dot">*</span>
       </Link>
