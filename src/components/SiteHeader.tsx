@@ -32,7 +32,7 @@ export default function SiteHeader() {
     (href === '/resume' && pathname === '/resume') ||
     (href === '/contact' && pathname === '/contact') ||
     (href === '/#work' && pathname.startsWith('/work')) ||
-    (href === '/#side-quests' && pathname === '/gallery');
+    (href === '/gallery' && pathname === '/gallery');
 
   return (
     <header ref={ref} className={open ? 'site-header menu-open' : 'site-header'}>

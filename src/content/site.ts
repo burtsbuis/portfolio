@@ -13,6 +13,7 @@ export const SITE = {
 export const NAV = [
   { label: 'Work', href: '/#work' },
   { label: 'Side quests', href: '/#side-quests' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Resume', href: '/resume' },
   { label: 'Contact', href: '/contact' },
 ];
