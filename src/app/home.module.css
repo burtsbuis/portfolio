@@ -49,8 +49,10 @@
   padding: 0;
   animation: marquee 36s linear infinite;
 }
-.marquee:hover .track {
-  animation-play-state: paused;
+@media (hover: hover) {
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
 }
 .logo {
   flex: none;
@@ -338,10 +340,15 @@
   background: transparent;
   cursor: pointer;
 }
-.filmOpen:hover ~ .chip,
 .filmOpen:focus-visible ~ .chip {
   background: var(--accent);
   color: #fff;
+}
+@media (hover: hover) {
+  .filmOpen:hover ~ .chip {
+    background: var(--accent);
+    color: #fff;
+  }
 }
 .filmOpen:focus-visible {
   outline-offset: -3px;

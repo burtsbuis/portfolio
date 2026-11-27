@@ -128,9 +128,13 @@
   letter-spacing: 0.06em;
   transition: background-color 0.2s;
 }
-.watch:hover > span,
 .watch:focus-visible > span {
   background: var(--accent);
+}
+@media (hover: hover) {
+  .watch:hover > span {
+    background: var(--accent);
+  }
 }
 .item figcaption {
   display: flex;

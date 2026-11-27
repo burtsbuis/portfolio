@@ -71,8 +71,10 @@ a {
   color: inherit;
   text-decoration: none;
 }
-a:hover {
-  color: var(--link-hover);
+@media (hover: hover) {
+  a:hover {
+    color: var(--link-hover);
+  }
 }
 
 img,
@@ -224,8 +226,10 @@ textarea:focus-visible {
   letter-spacing: 0.06em;
   cursor: pointer;
 }
-.motion-btn:hover {
-  color: #fff;
+@media (hover: hover) {
+  .motion-btn:hover {
+    color: #fff;
+  }
 }
 
 .site-header {
@@ -337,19 +341,23 @@ textarea:focus-visible {
   border-color: var(--accent);
   color: #fff;
 }
-.btn-p:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: #fff;
+@media (hover: hover) {
+  .btn-p:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #fff;
+  }
 }
 .btn-s {
   background: transparent;
   border-color: var(--ink);
   color: var(--ink);
 }
-.btn-s:hover {
-  background: var(--ink);
-  color: var(--bg);
+@media (hover: hover) {
+  .btn-s:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
 }
 .arr {
   display: inline-block;
@@ -428,9 +436,11 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
 }
-.overlay-close:hover {
-  background: #f2f2ee;
-  color: #111;
+@media (hover: hover) {
+  .overlay-close:hover {
+    background: #f2f2ee;
+    color: #111;
+  }
 }
 @keyframes pop-in {
   from {

@@ -182,7 +182,9 @@ textarea.input {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.again:hover {
-  background: #fff;
-  color: var(--accent);
+@media (hover: hover) {
+  .again:hover {
+    background: #fff;
+    color: var(--accent);
+  }
 }
