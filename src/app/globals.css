@@ -246,7 +246,6 @@ textarea:focus-visible {
   align-items: center;
   gap: 12px 16px;
   padding: 18px 0;
-  transition: background-color 0.3s;
 }
 .brand {
   font-size: 17px;
@@ -259,6 +258,9 @@ textarea:focus-visible {
   gap: 28px;
   font-size: 15px;
   font-weight: 500;
+}
+.mobile-nav {
+  display: none;
 }
 .site-nav a[aria-current='page'] {
   text-decoration: underline;
@@ -277,6 +279,41 @@ textarea:focus-visible {
   cursor: pointer;
   align-items: center;
   justify-content: center;
+}
+/* Hamburger that folds into an X: top and bottom bars rotate in, middle bar fades. */
+.burger {
+  position: relative;
+  width: 24px;
+  height: 14px;
+}
+.burger span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.2s ease, top 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.burger span:nth-child(1) {
+  top: 0;
+}
+.burger span:nth-child(2) {
+  top: 6px;
+}
+.burger span:nth-child(3) {
+  top: 12px;
+}
+.menu-btn[aria-expanded='true'] .burger span:nth-child(1) {
+  top: 6px;
+  transform: rotate(45deg);
+}
+.menu-btn[aria-expanded='true'] .burger span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+.menu-btn[aria-expanded='true'] .burger span:nth-child(3) {
+  top: 6px;
+  transform: rotate(-45deg);
 }
 
 .site-footer {
@@ -512,6 +549,11 @@ textarea:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .nav-panel,
+  .nav-panel a,
+  .burger span {
+    transition: none !important;
+  }
   .reveal,
   .rise,
   .pop {
@@ -536,17 +578,56 @@ textarea:focus-visible {
   .site-nav {
     display: none;
   }
-  .site-nav.open {
+  /* Menu drops down from under the header and folds back up on close.
+     It lives outside the header so the header's full-bleed background never clips it. */
+  .mobile-nav {
+    display: block;
+    position: fixed;
+    z-index: 29;
+    top: var(--menu-top, var(--header-h));
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0s linear 0.45s;
+  }
+  .mobile-nav.open {
+    pointer-events: auto;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .nav-panel {
     display: flex;
     flex-direction: column;
-    gap: 0;
-    width: 100%;
-    padding: 8px 0 4px;
+    height: 100%;
+    padding: 8px var(--gutter) 32px;
+    background: var(--bg);
+    transform: translateY(-100%);
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
   }
-  .site-nav.open a {
-    padding: 12px 0;
-    font-size: 22px;
+  .mobile-nav.open .nav-panel {
+    transform: none;
+  }
+  .nav-panel a {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 24px;
     font-weight: 600;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .nav-panel a[aria-current='page'] {
+    color: var(--accent);
+  }
+  .mobile-nav.open .nav-panel a {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    transition-delay: calc(0.12s + var(--i) * 0.04s);
   }
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
