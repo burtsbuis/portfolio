@@ -489,6 +489,10 @@
   .csHead .h2 {
     margin-bottom: 28px;
   }
+  /* keep "View resume" at its natural width inside the sticky bar */
+  .csHead .stickyCta {
+    align-items: flex-start;
+  }
   .work::after {
     content: '';
     display: block;
