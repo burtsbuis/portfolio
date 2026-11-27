@@ -15,7 +15,7 @@ export default function SiteHeader() {
     const el = ref.current;
     if (!el) return;
     const ro = new ResizeObserver(() => {
-      if (!el.classList.contains('menu-open')) document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`);
+      if (!el.classList.contains('menu-open')) document.documentElement.style.setProperty('--header-h', `${el.getBoundingClientRect().height}px`);
     });
     ro.observe(el);
     return () => ro.disconnect();

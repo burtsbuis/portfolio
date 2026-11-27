@@ -9,6 +9,12 @@ import styles from '@/app/gallery/gallery.module.css';
 
 type Kind = 'all' | 'photo' | 'film';
 
+const CHEVRON = (
+  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14">
+    <path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+  </svg>
+);
+
 export default function GalleryGrid() {
   const [type, setType] = useState<Kind>('all');
   const [cat, setCat] = useState('All');
@@ -45,6 +51,38 @@ export default function GalleryGrid() {
         <div role="group" aria-label="Filter by category" className={styles.filterRow}>
           <span className={styles.filterLabel}>Category</span>
           {cats.map((c) => chip(c, cat === c, () => setCat(c)))}
+          <span aria-live="polite" className={styles.count}>
+            {shown.length} {shown.length === 1 ? 'piece' : 'pieces'}
+          </span>
+        </div>
+        {/* Mobile: the same two filters as compact dropdowns */}
+        <div className={styles.dropdowns}>
+          <label className={styles.dd}>
+            <span className={styles.filterLabel}>Type</span>
+            <select
+              value={type}
+              onChange={(e) => {
+                setType(e.target.value as Kind);
+                setCat('All');
+              }}
+            >
+              <option value="all">All</option>
+              <option value="photo">Photo</option>
+              <option value="film">Film</option>
+            </select>
+            {CHEVRON}
+          </label>
+          <label className={styles.dd}>
+            <span className={styles.filterLabel}>Category</span>
+            <select value={cat} onChange={(e) => setCat(e.target.value)}>
+              {cats.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+            {CHEVRON}
+          </label>
           <span aria-live="polite" className={styles.count}>
             {shown.length} {shown.length === 1 ? 'piece' : 'pieces'}
           </span>
