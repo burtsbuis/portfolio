@@ -303,8 +303,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
-.mgrid3 {
-}
 .tile {
   position: relative;
   overflow: hidden;
@@ -566,8 +564,5 @@
   }
   .mgrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .mgrid3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

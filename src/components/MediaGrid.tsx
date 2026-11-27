@@ -15,11 +15,10 @@ const PLAY = (
 
 export default function MediaGrid({ items, ratio }: { items: Media[]; ratio: string }) {
   const [film, setFilm] = useState<Film | null>(null);
-  const cls = items.length === 3 ? `${styles.mgrid} ${styles.mgrid3}` : styles.mgrid;
 
   return (
     <>
-      <div className={cls}>
+      <div className={styles.mgrid}>
         {items.map((m) => (
           <figure key={m.src} className={styles.tile} style={{ aspectRatio: ratio }}>
             {m.kind === 'photo' ? (
