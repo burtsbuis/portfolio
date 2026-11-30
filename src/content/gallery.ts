@@ -29,6 +29,15 @@ export const GALLERY: GalleryItem[] = [
     "vimeo": "1251416956/8b2c34dd25"
   },
   {
+    "type": "film",
+    "src": "/media/film-michelle-alvin.mp4",
+    "poster": "/media/film-michelle-alvin-poster.jpg",
+    "cat": "Wedding",
+    "title": "Michelle & Alvin",
+    "ratio": "9 / 16",
+    "vimeo": "1251494267/1a20830121"
+  },
+  {
     "type": "photo",
     "src": "/media/photo-sports.jpg",
     "cat": "Sports",
@@ -104,6 +113,15 @@ export const GALLERY: GalleryItem[] = [
     "vimeo": "1251423007/3a917eecb7"
   },
   {
+    "type": "film",
+    "src": "/media/film-yosemite.mp4",
+    "poster": "/media/film-yosemite-poster.jpg",
+    "cat": "Travel",
+    "title": "Yosemite is where the wild whispers",
+    "ratio": "9 / 16",
+    "vimeo": "1251498267/c6045412f6"
+  },
+  {
     "type": "photo",
     "src": "/media/photo-headshot.jpg",
     "cat": "Headshots",
@@ -134,5 +152,14 @@ export const GALLERY: GalleryItem[] = [
     "title": "Studio Willow Glen",
     "ratio": "9 / 16",
     "vimeo": "1251415171/edf1829662"
+  },
+  {
+    "type": "film",
+    "src": "/media/film-illuminate.mp4",
+    "poster": "/media/film-illuminate-poster.jpg",
+    "cat": "Business",
+    "title": "Illuminate Plastic Surgery",
+    "ratio": "9 / 16",
+    "vimeo": "1251496466/5c72fb62d8"
   }
 ];
