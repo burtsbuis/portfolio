@@ -8,14 +8,7 @@ export default function SiteFooter() {
         Say hello<span className="dot">*</span>
       </Link>
       <div className="foot-meta">
-        <span>
-          <span>Work</span>
-          <a className="ink" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        </span>
-        <span>
-          <span>Photo &amp; film</span>
-          <a className="ink" href={`mailto:${SITE.mediaEmail}`}>{SITE.mediaEmail}</a>
-        </span>
+        <span>{SITE.city}</span>
         <span className="foot-social">
           <a href={SITE.linkedin}>LinkedIn</a>
           <a href={SITE.github}>GitHub</a>

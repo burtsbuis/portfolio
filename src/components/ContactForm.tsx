@@ -101,7 +101,7 @@ export default function ContactForm() {
     <form noValidate onSubmit={submit} aria-label="Contact form" className={styles.form}>
       <p aria-live="assertive" className={styles.summary}>
         {tried && errCount ? (errCount === 1 ? '1 field needs attention.' : `${errCount} fields need attention.`) : ''}
-        {status === 'error' ? 'Something went wrong sending that. Try again, or email me directly.' : ''}
+        {status === 'error' ? 'Something went wrong sending that. Please try again in a moment.' : ''}
       </p>
       <div className={styles.pair}>
         {field('name', 'Name', true, <input {...common('name')} type="text" autoComplete="name" required aria-required onChange={(e) => set('name', e.target.value)} />)}

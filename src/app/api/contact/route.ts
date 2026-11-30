@@ -1,6 +1,6 @@
-import nodemailer from 'nodemailer';
 import { inboxFor, validate, WORK_TYPES, type ContactFields } from '@/lib/contact';
-import { SITE } from '@/content/site';
+import { INBOX_MAIN, INBOX_MEDIA } from '@/lib/inboxes';
+import { env, sendMail, supabaseInsert } from '@/lib/server';
 
 /**
  * Contact form endpoint.
@@ -31,59 +31,25 @@ export async function POST(req: Request) {
   if (Object.keys(errors).length) return Response.json({ ok: false, errors }, { status: 422 });
 
   const inbox = inboxFor(f.work);
-  const to = inbox === 'media' ? process.env.CONTACT_TO_MEDIA || SITE.mediaEmail : process.env.CONTACT_TO_MAIN || SITE.email;
+  const to = inbox === 'media' ? INBOX_MEDIA : INBOX_MAIN;
   const workLabel = WORK_TYPES.find((w) => w.value === f.work)?.label || f.work;
 
-  // Accept the project URL with or without the /rest/v1 suffix Supabase's Data API page shows.
-  const supabaseUrl = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-  const smtpUser = process.env.GMAIL_USER?.trim();
-  // Google shows App Passwords in groups of four; spaces are fine to paste.
-  const smtpPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '');
+  const { supabaseUrl, supabaseKey, smtpUser, smtpPass } = env();
 
   if (!(supabaseUrl && supabaseKey) && !(smtpUser && smtpPass)) {
     console.error('Contact form: no storage or email configured.');
     return Response.json({ ok: false, error: 'Not configured' }, { status: 503 });
   }
 
-  let saved = false;
-  let emailed = false;
-
-  if (supabaseUrl && supabaseKey) {
-    try {
-      const r = await fetch(`${supabaseUrl}/rest/v1/contact_messages`, {
-        method: 'POST',
-        headers: {
-          apikey: supabaseKey,
-          // Legacy service_role keys are JWTs and also go in Authorization; newer sb_secret_ keys must not.
-          ...(supabaseKey.startsWith('eyJ') ? { Authorization: `Bearer ${supabaseKey}` } : {}),
-          'Content-Type': 'application/json',
-          Prefer: 'return=minimal',
-        },
-        body: JSON.stringify({ name: f.name, email: f.email, phone: f.phone || null, work: f.work, message: f.msg, inbox }),
-      });
-      saved = r.ok;
-      if (!r.ok) console.error('Supabase insert failed', r.status, await r.text());
-    } catch (e) {
-      console.error('Supabase insert error', e);
-    }
-  }
-
-  if (smtpUser && smtpPass) {
-    try {
-      const transport = nodemailer.createTransport({ service: 'gmail', auth: { user: smtpUser, pass: smtpPass } });
-      await transport.sendMail({
-        from: `"Kelvin Bui site" <${smtpUser}>`,
-        to,
-        replyTo: `"${f.name.replace(/"/g, '')}" <${f.email}>`,
-        subject: `[${workLabel}] New inquiry from ${f.name}`,
-        text: [`Name: ${f.name}`, `Email: ${f.email}`, `Phone: ${f.phone || '-'}`, `Work: ${workLabel}`, '', f.msg].join('\n'),
-      });
-      emailed = true;
-    } catch (e) {
-      console.error('Email send error', e);
-    }
-  }
+  const [saved, emailed] = await Promise.all([
+    supabaseInsert('contact_messages', { name: f.name, email: f.email, phone: f.phone || null, work: f.work, message: f.msg, inbox }),
+    sendMail({
+      to,
+      replyTo: `"${f.name.replace(/"/g, '')}" <${f.email}>`,
+      subject: `[${workLabel}] New inquiry from ${f.name}`,
+      text: [`Name: ${f.name}`, `Email: ${f.email}`, `Phone: ${f.phone || '-'}`, `Work: ${workLabel}`, '', f.msg].join('\n'),
+    }),
+  ]);
 
   if (!saved && !emailed) return Response.json({ ok: false, error: 'Could not send' }, { status: 502 });
   if (!emailed) console.warn('Contact form: saved to Supabase but email did not send.');

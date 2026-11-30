@@ -20,14 +20,6 @@ export default function ContactPage() {
         <p>Web, photo, video, fitness, or coffee. Tell me what you need and I’ll get back to you.</p>
         <div className={styles.direct}>
           <span>
-            <span className={styles.k}>Work</span>
-            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-          </span>
-          <span>
-            <span className={styles.k}>Photo &amp; film</span>
-            <a href={`mailto:${SITE.mediaEmail}`}>{SITE.mediaEmail}</a>
-          </span>
-          <span>
             <span className={styles.k}>Based in</span>
             <span>{SITE.city}</span>
           </span>

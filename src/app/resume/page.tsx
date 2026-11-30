@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Journey from '@/components/Journey';
+import ResumeDownload from '@/components/ResumeDownload';
 import { RESUME } from '@/content/resume';
 import { SITE } from '@/content/site';
 import styles from './resume.module.css';
@@ -12,14 +13,6 @@ export const metadata: Metadata = {
 const SUMMARY =
   'Web and Growth Marketing leader with 10+ years of experience driving web strategy, SEO and AEO, conversion optimization, and AI-enabled marketing operations across high-growth technology companies. Builds websites as products that are discoverable in traditional search and AI-generated answers alike, through structured, authoritative content, technical SEO foundations, and scalable AI content systems. Experienced in cross-functional leadership spanning content strategy, analytics, web development, experimentation, and growth-focused customer journeys.';
 
-function DownloadPdf(props: React.HTMLAttributes<HTMLAnchorElement> & { 'data-jend'?: string }) {
-  return (
-    <a href={SITE.resumePdf} download="Kelvin_Bui_Resume.pdf" className="btn btn-p" {...props}>
-      Download PDF <span aria-hidden="true">↓</span>
-    </a>
-  );
-}
-
 export default function ResumePage() {
   return (
     <>
@@ -30,10 +23,10 @@ export default function ResumePage() {
             Kelvin Bui<span className="dot">.</span>
           </h1>
           <p className={styles.contact}>
-            {SITE.city} · {SITE.email} · linkedin.com/in/kelvinbui
+            {SITE.city} · <a href={SITE.linkedin}>linkedin.com/in/kelvinbui</a>
           </p>
         </div>
-        <DownloadPdf />
+        <ResumeDownload />
       </section>
 
       <section className={styles.summary}>
@@ -119,7 +112,7 @@ export default function ResumePage() {
           <h2>
             That’s the journey so far<span className="dot">.</span>
           </h2>
-          <DownloadPdf data-jend="1" style={{ marginTop: 24 }} />
+          <ResumeDownload jend />
         </section>
       </Journey>
     </>
