@@ -58,7 +58,7 @@ export const GALLERY: GalleryItem[] = [
     "cat": "Testimonial",
     "title": "builtbytash",
     "ratio": "9 / 16",
-    "vimeo": "1251426655",
+    "vimeo": "1251426655/aaa4b165de",
     "alsoIn": [
       "Business"
     ]
@@ -89,7 +89,7 @@ export const GALLERY: GalleryItem[] = [
     "cat": "Motion graphics",
     "title": "Noya - Vector Artwork",
     "ratio": "16 / 9",
-    "vimeo": "1251492754",
+    "vimeo": "1251492754/04dec7feb9",
     "alsoIn": [
       "Business"
     ]
@@ -124,7 +124,7 @@ export const GALLERY: GalleryItem[] = [
     "cat": "Business",
     "title": "InHands Postoperative",
     "ratio": "9 / 16",
-    "vimeo": "1251428145"
+    "vimeo": "1251428145/6136b8f447"
   },
   {
     "type": "film",
