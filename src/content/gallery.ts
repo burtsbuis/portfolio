@@ -56,9 +56,12 @@ export const GALLERY: GalleryItem[] = [
     "src": "/media/film-testimonial.mp4",
     "poster": "/media/film-testimonial-poster.jpg",
     "cat": "Testimonial",
-    "title": "Tash promo",
+    "title": "builtbytash",
     "ratio": "9 / 16",
-    "vimeo": ""
+    "vimeo": "1251426655",
+    "alsoIn": [
+      "Business"
+    ]
   },
   {
     "type": "film",
@@ -83,7 +86,7 @@ export const GALLERY: GalleryItem[] = [
     "type": "film",
     "src": "/media/film-motion.mp4",
     "poster": "/media/film-motion-poster.jpg",
-    "cat": "Motion",
+    "cat": "Motion graphics",
     "title": "Noya - Vector Artwork",
     "ratio": "16 / 9",
     "vimeo": "1251424931",
@@ -119,9 +122,9 @@ export const GALLERY: GalleryItem[] = [
     "src": "/media/film-business.mp4",
     "poster": "/media/film-business-poster.jpg",
     "cat": "Business",
-    "title": "In-Hands overview",
+    "title": "In-Hands Postoperative - Overview",
     "ratio": "9 / 16",
-    "vimeo": ""
+    "vimeo": "1251428145"
   },
   {
     "type": "film",

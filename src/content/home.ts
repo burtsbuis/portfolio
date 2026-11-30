@@ -57,7 +57,7 @@ export const QUESTS: Quest[] = [
     tag: 'Photo & Film',
     title: 'Behind the lens',
     desc: 'Weddings, sport, travel, portraits, and brand films, all shot and edited by me.',
-    meta: 'Bodies: Sony a7R VI · FX3 · a7CR\nGlass: FE 24-70mm F2.8 GM II · FE 70-200mm F2.8 GM OSS II · FE PZ 16-35mm F4 G',
+    meta: 'Bodies: Sony a7R VI · FX3 · a7CR\nGlass: FE 24-70mm F2.8 GM II · FE 70-200mm F2.8 GM OSS II · FE PZ 16-35mm F4 G\nDrone: DJI Air 3',
     equal: true,
     ctas: [
       { text: 'View the full gallery', short: 'Full gallery', href: '/gallery', primary: true },
@@ -82,7 +82,7 @@ export const QUESTS: Quest[] = [
         items: [
           film('/media/film-wedding.mp4', '/media/film-wedding-poster.jpg', 'Wedding', 'Wedding film clip', 'Christina & Brandon', '9 / 16', '1251416956/8b2c34dd25'),
           film('/media/film-arik-armstead.mp4', '/media/film-arik-armstead-poster.jpg', 'Testimonial', 'Arik Armstead testimonial for Skin Refine Medspa', 'Skin Refine Medspa - Arik Armstead', '9 / 16', '1251419175/da5c0ca847'),
-          film('/media/film-business.mp4', '/media/film-business-poster.jpg', 'Business', 'Business overview clip', 'In-Hands overview', '9 / 16'),
+          film('/media/film-business.mp4', '/media/film-business-poster.jpg', 'Business', 'Business overview clip', 'In-Hands Postoperative - Overview', '9 / 16', '1251428145'),
           film('/media/film-travel.mp4', '/media/film-travel-poster.jpg', 'Travel', 'Japan travel film clip', 'Somewhere in Japan', '9 / 16', '1251423007/3a917eecb7'),
           film('/media/film-drone.mp4', '/media/film-drone-poster.jpg', 'Drone', 'Aerial drone footage of Iceland in snow', 'Iceland from above', '9 / 16', '1251424164/34720d6690'),
           film('/media/film-motion.mp4', '/media/film-motion-poster.jpg', 'Motion', 'Motion graphics clip of geometric vector patterns', 'Noya - Vector Artwork', '16 / 9', '1251424931'),
