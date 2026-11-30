@@ -53,7 +53,8 @@ export async function POST(req: Request) {
         method: 'POST',
         headers: {
           apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
+          // Legacy service_role keys are JWTs and also go in Authorization; newer sb_secret_ keys must not.
+          ...(supabaseKey.startsWith('eyJ') ? { Authorization: `Bearer ${supabaseKey}` } : {}),
           'Content-Type': 'application/json',
           Prefer: 'return=minimal',
         },
@@ -83,5 +84,6 @@ export async function POST(req: Request) {
   }
 
   if (!saved && !emailed) return Response.json({ ok: false, error: 'Could not send' }, { status: 502 });
+  if (!emailed) console.warn('Contact form: saved to Supabase but email did not send.');
   return Response.json({ ok: true });
 }
