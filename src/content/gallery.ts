@@ -97,5 +97,14 @@ export const GALLERY: GalleryItem[] = [
     "title": "In-Hands overview",
     "ratio": "9 / 16",
     "vimeo": ""
+  },
+  {
+    "type": "film",
+    "src": "/media/film-studio-willow-glen.mp4",
+    "poster": "/media/film-studio-willow-glen-poster.jpg",
+    "cat": "Business",
+    "title": "Studio Willow Glen",
+    "ratio": "9 / 16",
+    "vimeo": "1251415171/edf1829662"
   }
 ];
