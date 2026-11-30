@@ -24,7 +24,7 @@ export const GALLERY: GalleryItem[] = [
     "src": "/media/film-wedding.mp4",
     "poster": "/media/film-wedding-poster.jpg",
     "cat": "Wedding",
-    "title": "Brandon & Christina",
+    "title": "Christina & Brandon",
     "ratio": "9 / 16",
     "vimeo": "1251416956/8b2c34dd25"
   },

@@ -80,7 +80,7 @@ export const QUESTS: Quest[] = [
         label: 'Film',
         ratio: '9 / 16',
         items: [
-          film('/media/film-wedding.mp4', '/media/film-wedding-poster.jpg', 'Wedding', 'Wedding film clip', 'Brandon & Christina', '9 / 16', '1251416956/8b2c34dd25'),
+          film('/media/film-wedding.mp4', '/media/film-wedding-poster.jpg', 'Wedding', 'Wedding film clip', 'Christina & Brandon', '9 / 16', '1251416956/8b2c34dd25'),
           film('/media/film-arik-armstead.mp4', '/media/film-arik-armstead-poster.jpg', 'Testimonial', 'Arik Armstead testimonial for Skin Refine Medspa', 'Skin Refine Medspa - Arik Armstead', '9 / 16', '1251419175/da5c0ca847'),
           film('/media/film-business.mp4', '/media/film-business-poster.jpg', 'Business', 'Business overview clip', 'In-Hands overview', '9 / 16'),
           film('/media/film-travel.mp4', '/media/film-travel-poster.jpg', 'Travel', 'Japan travel film clip', 'Somewhere in Japan', '9 / 16'),
