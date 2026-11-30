@@ -1,5 +1,15 @@
 // Generated from the design canvas. Add a Vimeo ID to any film and the pop-up embeds the full film.
-export type GalleryItem = { type: "photo" | "film"; src: string; poster?: string; cat: string; title: string; ratio: string; vimeo?: string };
+export type GalleryItem = {
+  type: "photo" | "film";
+  src: string;
+  poster?: string;
+  cat: string;
+  /** Extra categories this piece also shows up under. */
+  alsoIn?: string[];
+  title: string;
+  ratio: string;
+  vimeo?: string;
+};
 
 export const GALLERY: GalleryItem[] = [
   {
@@ -14,9 +24,9 @@ export const GALLERY: GalleryItem[] = [
     "src": "/media/film-wedding.mp4",
     "poster": "/media/film-wedding-poster.jpg",
     "cat": "Wedding",
-    "title": "Branstina",
+    "title": "Brandon & Christina",
     "ratio": "9 / 16",
-    "vimeo": ""
+    "vimeo": "1251416956/8b2c34dd25"
   },
   {
     "type": "photo",
@@ -49,6 +59,18 @@ export const GALLERY: GalleryItem[] = [
     "title": "Tash promo",
     "ratio": "9 / 16",
     "vimeo": ""
+  },
+  {
+    "type": "film",
+    "src": "/media/film-arik-armstead.mp4",
+    "poster": "/media/film-arik-armstead-poster.jpg",
+    "cat": "Testimonial",
+    "alsoIn": [
+      "Business"
+    ],
+    "title": "Skin Refine Medspa - Arik Armstead",
+    "ratio": "9 / 16",
+    "vimeo": "1251419175/da5c0ca847"
   },
   {
     "type": "photo",

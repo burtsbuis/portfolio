@@ -21,8 +21,8 @@ export default function GalleryGrid() {
   const [film, setFilm] = useState<Film | null>(null);
 
   const pool = GALLERY.filter((x) => type === 'all' || x.type === type);
-  const cats = ['All', ...Array.from(new Set(pool.map((x) => x.cat)))];
-  const shown = pool.filter((x) => cat === 'All' || x.cat === cat);
+  const cats = ['All', ...Array.from(new Set(pool.flatMap((x) => [x.cat, ...(x.alsoIn || [])])))];
+  const shown = pool.filter((x) => cat === 'All' || x.cat === cat || x.alsoIn?.includes(cat));
 
   const chip = (label: string, on: boolean, pick: () => void) => (
     <button key={label} type="button" aria-pressed={on} className={styles.chip} onClick={pick}>
@@ -118,7 +118,7 @@ export default function GalleryGrid() {
               <figcaption>
                 <span className={styles.title}>{x.title}</span>
                 <span className={styles.meta}>
-                  {x.cat} · {x.type === 'photo' ? 'Photo' : 'Film'}
+                  {[x.cat, ...(x.alsoIn || [])].join(', ')} · {x.type === 'photo' ? 'Photo' : 'Film'}
                 </span>
               </figcaption>
             </figure>

@@ -24,7 +24,7 @@ export type Media =
   | { kind: 'film'; src: string; poster: string; alt: string; label?: string; title?: string; ratio?: string; vimeo?: string };
 
 const photo = (src: string, label: string, alt: string, pos?: string): Media => ({ kind: 'photo', src, label, alt, pos });
-const film = (src: string, poster: string, label: string, alt: string, title?: string, ratio?: string): Media => ({ kind: 'film', src, poster, label, alt, title, ratio });
+const film = (src: string, poster: string, label: string, alt: string, title?: string, ratio?: string, vimeo?: string): Media => ({ kind: 'film', src, poster, label, alt, title, ratio, vimeo });
 
 export type Cta = { text: string; short: string; href: string; primary: boolean; external?: boolean };
 
@@ -80,8 +80,8 @@ export const QUESTS: Quest[] = [
         label: 'Film',
         ratio: '9 / 16',
         items: [
-          film('/media/film-wedding.mp4', '/media/film-wedding-poster.jpg', 'Wedding', 'Wedding film clip', 'Branstina', '9 / 16'),
-          film('/media/film-testimonial.mp4', '/media/film-testimonial-poster.jpg', 'Testimonial', 'Athlete testimonial clip', 'Tash promo', '9 / 16'),
+          film('/media/film-wedding.mp4', '/media/film-wedding-poster.jpg', 'Wedding', 'Wedding film clip', 'Brandon & Christina', '9 / 16', '1251416956/8b2c34dd25'),
+          film('/media/film-arik-armstead.mp4', '/media/film-arik-armstead-poster.jpg', 'Testimonial', 'Arik Armstead testimonial for Skin Refine Medspa', 'Skin Refine Medspa - Arik Armstead', '9 / 16', '1251419175/da5c0ca847'),
           film('/media/film-business.mp4', '/media/film-business-poster.jpg', 'Business', 'Business overview clip', 'In-Hands overview', '9 / 16'),
           film('/media/film-travel.mp4', '/media/film-travel-poster.jpg', 'Travel', 'Japan travel film clip', 'Somewhere in Japan', '9 / 16'),
           film('/media/film-drone.mp4', '/media/film-drone-poster.jpg', 'Drone', 'Aerial drone footage of Iceland in snow', 'Iceland from above', '9 / 16'),
