@@ -34,10 +34,11 @@ export async function POST(req: Request) {
   const to = inbox === 'media' ? process.env.CONTACT_TO_MEDIA || SITE.mediaEmail : process.env.CONTACT_TO_MAIN || SITE.email;
   const workLabel = WORK_TYPES.find((w) => w.value === f.work)?.label || f.work;
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const smtpUser = process.env.GMAIL_USER;
-  const smtpPass = process.env.GMAIL_APP_PASSWORD;
+  const supabaseUrl = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '');
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  const smtpUser = process.env.GMAIL_USER?.trim();
+  // Google shows App Passwords in groups of four; spaces are fine to paste.
+  const smtpPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '');
 
   if (!(supabaseUrl && supabaseKey) && !(smtpUser && smtpPass)) {
     console.error('Contact form: no storage or email configured.');
