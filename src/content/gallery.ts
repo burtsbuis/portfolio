@@ -89,7 +89,7 @@ export const GALLERY: GalleryItem[] = [
     "cat": "Motion graphics",
     "title": "Noya - Vector Artwork",
     "ratio": "16 / 9",
-    "vimeo": "1251424931",
+    "vimeo": "1251492754",
     "alsoIn": [
       "Business"
     ]
@@ -122,7 +122,7 @@ export const GALLERY: GalleryItem[] = [
     "src": "/media/film-business.mp4",
     "poster": "/media/film-business-poster.jpg",
     "cat": "Business",
-    "title": "In-Hands Postoperative - Overview",
+    "title": "InHands Postoperative",
     "ratio": "9 / 16",
     "vimeo": "1251428145"
   },
