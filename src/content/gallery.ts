@@ -42,7 +42,7 @@ export const GALLERY: GalleryItem[] = [
     "cat": "Drone",
     "title": "Iceland from above",
     "ratio": "9 / 16",
-    "vimeo": ""
+    "vimeo": "1251424164/34720d6690"
   },
   {
     "type": "photo",
@@ -83,10 +83,13 @@ export const GALLERY: GalleryItem[] = [
     "type": "film",
     "src": "/media/film-motion.mp4",
     "poster": "/media/film-motion-poster.jpg",
-    "cat": "Motion graphics",
-    "title": "Vector artwork",
+    "cat": "Motion",
+    "title": "Noya - Vector Artwork",
     "ratio": "16 / 9",
-    "vimeo": ""
+    "vimeo": "1251424931",
+    "alsoIn": [
+      "Business"
+    ]
   },
   {
     "type": "film",
@@ -95,7 +98,7 @@ export const GALLERY: GalleryItem[] = [
     "cat": "Travel",
     "title": "Somewhere in Japan",
     "ratio": "9 / 16",
-    "vimeo": ""
+    "vimeo": "1251423007/3a917eecb7"
   },
   {
     "type": "photo",
