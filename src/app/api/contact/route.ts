@@ -34,7 +34,8 @@ export async function POST(req: Request) {
   const to = inbox === 'media' ? process.env.CONTACT_TO_MEDIA || SITE.mediaEmail : process.env.CONTACT_TO_MAIN || SITE.email;
   const workLabel = WORK_TYPES.find((w) => w.value === f.work)?.label || f.work;
 
-  const supabaseUrl = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '');
+  // Accept the project URL with or without the /rest/v1 suffix Supabase's Data API page shows.
+  const supabaseUrl = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   const smtpUser = process.env.GMAIL_USER?.trim();
   // Google shows App Passwords in groups of four; spaces are fine to paste.
