@@ -156,6 +156,18 @@ export const GALLERY: GalleryItem[] = [
     "vimeo": "1251807531/2df3afa71b"
   },
   {
+    "type": "film",
+    "src": "/media/film-track-day-2.mp4",
+    "poster": "/media/film-track-day-2-poster.jpg",
+    "cat": "Drone",
+    "alsoIn": [
+      "Sports"
+    ],
+    "title": "Just getting warmed up",
+    "ratio": "9 / 16",
+    "vimeo": "1251808708/addc61973a"
+  },
+  {
     "type": "photo",
     "src": "/media/photo-travel.jpg",
     "cat": "Travel",
