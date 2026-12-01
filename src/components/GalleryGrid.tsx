@@ -75,6 +75,7 @@ export default function GalleryGrid() {
                   poster: x.poster,
                   title: x.title,
                   cat: x.cat,
+                  alsoIn: x.alsoIn,
                   ratio: x.ratio,
                   vimeo: x.vimeo,
                 })
