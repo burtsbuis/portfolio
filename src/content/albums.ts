@@ -25,6 +25,7 @@ const SR = 'skin-refine-medspa-team-shoot';
 const HB = 'hella-bae-running-team-shoot';
 const AV = 'academy-volleyball';
 const XM = 'ximena-michael';
+const MV = 'mountain-view-volleyball-club';
 
 export const ALBUMS: Album[] = [
   {
@@ -220,6 +221,25 @@ export const ALBUMS: Album[] = [
       p(XM, '15.jpg', "Michael dipping Ximena for a kiss in a wood-paneled elevator"),
       p(XM, '16.jpg', "Ximena adjusting her veil in the wind at the Palace of Fine Arts"),
       p(XM, '17.jpg', "Ximena and Michael at the Palace of Fine Arts, her veil sweeping behind her"),
+    ],
+  },
+  {
+    slug: MV,
+    title: 'Mountain View Volleyball Club',
+    cat: 'Sports',
+    cover: 9,
+    intro: 'Teamwork makes the dream work.',
+    photos: [
+      p(MV, '01.jpg', "Player diving across the floor to dig the ball", 2400, 1600),
+      p(MV, '02.jpg', "Player leaping to attack at the net as two opponents go up to block", 2400, 1600),
+      p(MV, '03.jpg', "Teammates high-fiving between points"),
+      p(MV, '04.jpg', "Player holding the ball at the end line, ready to serve"),
+      p(MV, '05.jpg', "Teammates hugging to celebrate a point", 2400, 1600),
+      p(MV, '06.jpg', "Players set in position as a teammate calls out the play"),
+      p(MV, '07.jpg', "Player number 18 tossing the ball to serve"),
+      p(MV, '08.jpg', "The team huddled together between points", 2400, 1600),
+      p(MV, '09.jpg', "Players spread across the court during a rally"),
+      p(MV, '10.jpg', "Player cheering on her teammates from the sideline"),
     ],
   },
 ];

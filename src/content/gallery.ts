@@ -118,6 +118,14 @@ export const GALLERY: GalleryItem[] = [
     "album": "hella-bae-running-team-shoot"
   },
   {
+    "type": "album",
+    "src": "/albums/mountain-view-volleyball-club/10.jpg",
+    "cat": "Sports",
+    "title": "Mountain View Volleyball Club",
+    "ratio": "2 / 3",
+    "album": "mountain-view-volleyball-club"
+  },
+  {
     "type": "photo",
     "src": "/media/photo-travel.jpg",
     "cat": "Travel",
