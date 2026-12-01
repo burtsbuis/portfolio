@@ -68,7 +68,7 @@ export const QUESTS: Quest[] = [
         label: 'Photo',
         ratio: '4 / 5',
         items: [
-          photo('/media/photo-wedding.jpg', 'Wedding', 'Couple walking down the grand staircase at San Francisco City Hall'),
+          photo('/media/photo-wedding.jpg', 'Wedding', 'Ximena and Michael walking down the grand staircase at San Francisco City Hall', undefined, '/gallery/ximena-michael'),
           photo('/media/photo-sports.jpg', 'Sports', 'Academy Volleyball player tossing the ball to serve', undefined, '/gallery/academy-volleyball'),
           photo('/media/photo-travel.jpg', 'Travel', 'Three kids watching the trains from a railing in Tokyo'),
           photo('/albums/next-level-team-shoot/07.jpg', 'Headshots', 'Sarah riding piggyback on Taylor at Next Level Fitness', 'center 40%', '/gallery/next-level-team-shoot'),

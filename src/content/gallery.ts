@@ -15,11 +15,12 @@ export type GalleryItem = {
 
 export const GALLERY: GalleryItem[] = [
   {
-    "type": "photo",
-    "src": "/media/photo-wedding.jpg",
+    "type": "album",
+    "src": "/albums/ximena-michael/13.jpg",
     "cat": "Wedding",
-    "title": "San Francisco City Hall",
-    "ratio": "2 / 3"
+    "title": "Ximena & Michael",
+    "ratio": "2 / 3",
+    "album": "ximena-michael"
   },
   {
     "type": "film",

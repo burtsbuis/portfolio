@@ -24,6 +24,7 @@ const GR = 'gladiator-repipe-team-shoot';
 const SR = 'skin-refine-medspa-team-shoot';
 const HB = 'hella-bae-running-team-shoot';
 const AV = 'academy-volleyball';
+const XM = 'ximena-michael';
 
 export const ALBUMS: Album[] = [
   {
@@ -193,6 +194,32 @@ export const ALBUMS: Album[] = [
       p(AV, '18.jpg', "Player leaping into a jump serve"),
       p(AV, '19.jpg', "Teammates screaming with excitement after a point"),
       p(AV, '20.jpg', "Player number 11 resting with hands on her hips"),
+    ],
+  },
+  {
+    slug: XM,
+    title: 'Ximena & Michael',
+    cat: 'Wedding',
+    cover: 12,
+    intro: "Who doesn't love love?",
+    photos: [
+      p(XM, '01.jpg', "Ximena and Michael walking toward an arched doorway in San Francisco City Hall"),
+      p(XM, '02.jpg', "Carved stone archway and hanging lantern inside City Hall"),
+      p(XM, '03.jpg', "Ximena and Michael crossing the marble rotunda floor, seen from above"),
+      p(XM, '04.jpg', "Close-up of the crystal hairpiece in Ximena’s hair"),
+      p(XM, '05.jpg', "Ximena’s hand with her ring and gold watch resting on Michael’s arm"),
+      p(XM, '06.jpg', "The officiant smiling at Ximena and Michael under the rotunda dome"),
+      p(XM, '07.jpg', "Ximena and Michael holding hands as they exchange vows"),
+      p(XM, '08.jpg', "Ximena and Michael sharing their first kiss as newlyweds"),
+      p(XM, '09.jpg', "A family member hugging Ximena after the ceremony"),
+      p(XM, '10.jpg', "Ximena and Michael with their families in the rotunda", 2400, 1600),
+      p(XM, '11.jpg', "Ximena and Michael laughing as they walk down the hallway, in black and white"),
+      p(XM, '12.jpg', "Ximena and Michael smiling at each other behind the blue and white bouquet"),
+      p(XM, '13.jpg', "Ximena and Michael walking down the grand staircase at San Francisco City Hall"),
+      p(XM, '14.jpg', "Ximena and Michael holding hands on the grand staircase"),
+      p(XM, '15.jpg', "Michael dipping Ximena for a kiss in a wood-paneled elevator"),
+      p(XM, '16.jpg', "Ximena adjusting her veil in the wind at the Palace of Fine Arts"),
+      p(XM, '17.jpg', "Ximena and Michael at the Palace of Fine Arts, her veil sweeping behind her"),
     ],
   },
 ];
