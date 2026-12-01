@@ -26,6 +26,7 @@ const HB = 'hella-bae-running-team-shoot';
 const AV = 'academy-volleyball';
 const XM = 'ximena-michael';
 const MV = 'mountain-view-volleyball-club';
+const JP = 'japan-2025';
 
 export const ALBUMS: Album[] = [
   {
@@ -240,6 +241,33 @@ export const ALBUMS: Album[] = [
       p(MV, '08.jpg', "The team huddled together between points", 2400, 1600),
       p(MV, '09.jpg', "Players spread across the court during a rally"),
       p(MV, '10.jpg', "Player cheering on her teammates from the sideline"),
+    ],
+  },
+  {
+    slug: JP,
+    title: 'Japan 2025',
+    cat: 'Travel',
+    cover: 3,
+    intro: 'Arigatou gozaimashita.',
+    photos: [
+      p(JP, '01.jpg', "Kelvin reading a newspaper in the middle of the Shibuya scramble as the crowd blurs past"),
+      p(JP, '02.jpg', "Shibuya Crossing from above in the rain, umbrellas streaking across the crosswalks"),
+      p(JP, '03.jpg', "The Hachiko statue outside Shibuya Station"),
+      p(JP, '04.jpg', "Kelvin’s wife buying a drink from a blue Asahi Calpis vending machine on a Tokyo side street"),
+      p(JP, '05.jpg', "A green bicycle parked against a dark tiled wall beside a red trattoria sign in Tokyo", 2400, 1600),
+      p(JP, '06.jpg', "Kelvin holding the strings of a painted Pokémon balloon mural"),
+      p(JP, '07.jpg', "Pikachu plush chefs in the window display of the Pokémon Cafe"),
+      p(JP, '08.jpg', "Two hands toasting Kith Treats soft serve on a park lawn at sunset"),
+      p(JP, '09.jpg', "The glowing crepe display at Sweet Palace in Harajuku"),
+      p(JP, '10.jpg', "Neon signs lighting up a kebab and fruit candy corner in Harajuku at night", 2400, 1600),
+      p(JP, '11.jpg', "Kelvin’s wife riding a train with green velvet seats", 2400, 1600),
+      p(JP, '12.jpg', "A Namco arcade building covered in bold karaoke and gashapon signs"),
+      p(JP, '13.jpg', "Kelvin’s wife looking up through a bamboo grove in Kyoto"),
+      p(JP, '14.jpg', "The vermilion gate tower at Fushimi Inari Shrine against a clear blue sky", 2400, 1600),
+      p(JP, '15.jpg', "Kelvin’s wife walking through the torii gates at Fushimi Inari"),
+      p(JP, '16.jpg', "The Asahi Super Dry billboard glowing over Dotonbori at dusk"),
+      p(JP, '17.jpg', "Kelvin’s wife walking down a lantern-lit alley in Osaka at night"),
+      p(JP, '18.jpg', "A packed covered shopping street in Osaka under a green traffic light"),
     ],
   },
 ];

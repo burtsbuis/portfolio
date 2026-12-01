@@ -134,6 +134,14 @@ export const GALLERY: GalleryItem[] = [
   },
   {
     "type": "album",
+    "src": "/albums/japan-2025/04.jpg",
+    "cat": "Travel",
+    "title": "Japan 2025",
+    "ratio": "2 / 3",
+    "album": "japan-2025"
+  },
+  {
+    "type": "album",
     "src": "/albums/chaithentic-product-shoot/01.jpg",
     "cat": "Business",
     "title": "Chaithentic",
