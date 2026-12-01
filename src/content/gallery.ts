@@ -96,6 +96,15 @@ export const GALLERY: GalleryItem[] = [
   },
   {
     "type": "film",
+    "src": "/media/film-baby-riggs.mp4",
+    "poster": "/media/film-baby-riggs-poster.jpg",
+    "cat": "Family",
+    "title": "Pink or blue, we can't wait to meet you",
+    "ratio": "9 / 16",
+    "vimeo": "1251801776/84cde2a5e9"
+  },
+  {
+    "type": "film",
     "src": "/media/film-testimonial.mp4",
     "poster": "/media/film-testimonial-poster.jpg",
     "cat": "Testimonial",
@@ -136,7 +145,7 @@ export const GALLERY: GalleryItem[] = [
     "type": "album",
     "src": "/albums/japan-2025/04.jpg",
     "cat": "Travel",
-    "title": "Japan 2025",
+    "title": "Japan, pt. 1",
     "ratio": "2 / 3",
     "album": "japan-2025"
   },

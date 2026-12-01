@@ -245,7 +245,7 @@ export const ALBUMS: Album[] = [
   },
   {
     slug: JP,
-    title: 'Japan 2025',
+    title: 'Japan, pt. 1',
     cat: 'Travel',
     cover: 3,
     intro: 'Arigatou gozaimashita.',
