@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: 'What this site collects, why, where it lives, and how to have it deleted.',
 };
 
-const UPDATED = 'November 30, 2026';
+const UPDATED = 'December 1, 2026';
 
 export default function PrivacyPage() {
   return (
@@ -80,6 +80,17 @@ export default function PrivacyPage() {
               This site doesn’t use advertising or tracking cookies. It saves a few small preferences in your own browser so they stick between visits: light or
               dark mode, whether motion is paused, and the email you used for the resume download (so you don’t have to type it twice). They stay on your
               device, and clearing your browser’s data for this site removes them.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Visitor stats</h2>
+          <div className={styles.text}>
+            <p>
+              I use Vercel Web Analytics to see which pages get visited, roughly where visitors come from (country and referring site), and what kind of device
+              they use. It doesn’t use cookies, doesn’t identify you, and doesn’t follow you to other websites. I only ever see totals, never a profile of any one
+              person.
             </p>
           </div>
         </section>

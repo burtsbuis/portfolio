@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import localFont from 'next/font/local';
 import TopBar from '@/components/TopBar';
 import SiteHeader from '@/components/SiteHeader';
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteFooter />
         </div>
         <RevealObserver />
+        <Analytics />
       </body>
     </html>
   );
