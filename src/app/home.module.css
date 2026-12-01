@@ -498,6 +498,10 @@
   .csHead .stickyCta {
     align-items: flex-start;
   }
+  /* breathing room so the sticky bar's divider doesn't sit on the first screenshot's black border */
+  .cases {
+    padding-top: 16px;
+  }
   .work::after {
     content: '';
     display: block;
