@@ -41,3 +41,9 @@
   font-size: 12px;
   color: #a8a8a2;
 }
+
+.cta {
+  align-self: flex-start;
+  min-height: 44px;
+  font-size: 14px;
+}

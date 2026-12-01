@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import Overlay from './Overlay';
 import LoopVideo from './LoopVideo';
 import styles from './FilmPopup.module.css';
@@ -40,6 +41,9 @@ export default function FilmPopup({ film, onClose }: { film: Film; onClose: () =
           <span className={styles.title}>{film.title}</span>
           <span className={styles.meta}>{film.cat} · Film</span>
         </figcaption>
+        <Link href="/contact?work=video" className={`btn btn-p ${styles.cta}`}>
+          Want a film like this? Let’s talk <span className="arr" aria-hidden="true">→</span>
+        </Link>
       </figure>
     </Overlay>
   );

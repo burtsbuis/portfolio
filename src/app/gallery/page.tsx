@@ -19,7 +19,7 @@ export default function GalleryPage() {
           Behind the lens<span className="dot">.</span>
         </h1>
         <div className={styles.intro}>
-          <p>Weddings, sport, travel, portraits, and brand films, all shot and edited by me. Click any film to watch it.</p>
+          <p>Weddings, sport, travel, portraits, and brand films, all shot and edited by me.</p>
           <Link href="/contact?work=photo" className="btn btn-p">
             Photo &amp; film inquiries <span className="arr" aria-hidden="true">→</span>
           </Link>

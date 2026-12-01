@@ -279,7 +279,7 @@ export default function Journey({ polaroids, children }: { polaroids: readonly P
       {children}
 
       {current ? (
-        <Overlay label={current.caption} closeLabel="Close photo" onClose={() => setOpen(null)}>
+        <Overlay label={current.caption} closeLabel="Close photo" photo onClose={() => setOpen(null)}>
           <figure className={styles.print}>
             <div className={styles.printPhoto}>
               <Image src={current.full} alt={current.caption} fill sizes="(max-width: 720px) 84vw, 560px" style={{ objectFit: 'cover' }} />

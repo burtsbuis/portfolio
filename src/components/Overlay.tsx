@@ -7,6 +7,8 @@ type Props = {
   label: string;
   closeLabel: string;
   onClose: () => void;
+  /** Enlarged photos show a zoom-out cursor on the backdrop; everything else shows a pointer. */
+  photo?: boolean;
   children: React.ReactNode;
 };
 
@@ -15,7 +17,7 @@ type Props = {
  * Closes on the X, a click on the backdrop, or Escape. Locks page scroll,
  * keeps keyboard focus inside, and returns focus to whatever opened it.
  */
-export default function Overlay({ label, closeLabel, onClose, children }: Props) {
+export default function Overlay({ label, closeLabel, onClose, photo, children }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
@@ -57,7 +59,7 @@ export default function Overlay({ label, closeLabel, onClose, children }: Props)
   }, []);
 
   return createPortal(
-    <div ref={ref} className="overlay" role="dialog" aria-modal="true" aria-label={label} onClick={onClose}>
+    <div ref={ref} className={photo ? 'overlay overlay-photo' : 'overlay'} role="dialog" aria-modal="true" aria-label={label} onClick={onClose}>
       <button ref={closeRef} type="button" className="overlay-close" aria-label={closeLabel} onClick={onClose}>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
           <path d="M2 2l10 10M12 2L2 12" />

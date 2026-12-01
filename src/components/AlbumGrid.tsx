@@ -59,7 +59,7 @@ export default function AlbumGrid({ photos, title }: { photos: AlbumPhoto[]; tit
       </section>
 
       {cur && open != null ? (
-        <Overlay label={`${title}: photo ${open + 1} of ${n}`} closeLabel="Close photo" onClose={() => setOpen(null)}>
+        <Overlay label={`${title}: photo ${open + 1} of ${n}`} closeLabel="Close photo" photo onClose={() => setOpen(null)}>
           <figure
             className={styles.viewer}
             onTouchStart={(e) => (touch.current = e.touches[0].clientX)}

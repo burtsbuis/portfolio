@@ -456,8 +456,11 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   padding: 72px 20px 32px;
-  cursor: zoom-out;
+  cursor: pointer;
   overflow-y: auto;
+}
+.overlay-photo {
+  cursor: zoom-out;
 }
 .overlay-close {
   position: absolute;
