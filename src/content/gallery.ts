@@ -116,6 +116,18 @@ export const GALLERY: GalleryItem[] = [
     ]
   },
   {
+    "type": "film",
+    "src": "/media/film-f45.mp4",
+    "poster": "/media/film-f45-poster.jpg",
+    "cat": "Sports",
+    "alsoIn": [
+      "Business"
+    ],
+    "title": "F45 social ad",
+    "ratio": "9 / 16",
+    "vimeo": "1251806547/7e9052891a"
+  },
+  {
     "type": "album",
     "src": "/albums/hella-bae-running-team-shoot/10.jpg",
     "cat": "Sports",
