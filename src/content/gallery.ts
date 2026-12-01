@@ -15,14 +15,6 @@ export type GalleryItem = {
 
 export const GALLERY: GalleryItem[] = [
   {
-    "type": "album",
-    "src": "/albums/ximena-michael/13.jpg",
-    "cat": "Wedding",
-    "title": "Ximena & Michael",
-    "ratio": "2 / 3",
-    "album": "ximena-michael"
-  },
-  {
     "type": "film",
     "src": "/media/film-wedding.mp4",
     "poster": "/media/film-wedding-poster.jpg",
@@ -30,15 +22,6 @@ export const GALLERY: GalleryItem[] = [
     "title": "Christina & Brandon",
     "ratio": "9 / 16",
     "vimeo": "1251416956/8b2c34dd25"
-  },
-  {
-    "type": "film",
-    "src": "/media/film-michelle-alvin.mp4",
-    "poster": "/media/film-michelle-alvin-poster.jpg",
-    "cat": "Wedding",
-    "title": "Michelle & Alvin",
-    "ratio": "9 / 16",
-    "vimeo": "1251494267/1a20830121"
   },
   {
     "type": "album",
@@ -49,26 +32,47 @@ export const GALLERY: GalleryItem[] = [
     "album": "academy-volleyball"
   },
   {
+    "type": "film",
+    "src": "/media/film-arik-armstead.mp4",
+    "poster": "/media/film-arik-armstead-poster.jpg",
+    "cat": "Testimonial",
+    "alsoIn": [
+      "Business"
+    ],
+    "title": "Skin Refine Medspa - Arik Armstead",
+    "ratio": "9 / 16",
+    "vimeo": "1251419175/da5c0ca847"
+  },
+  {
     "type": "album",
-    "src": "/albums/next-level-class-shoot/03.jpg",
-    "cat": "Sports",
-    "title": "Next Level Fitness class shoot",
-    "ratio": "3 / 2",
-    "album": "next-level-class-shoot",
+    "src": "/albums/ximena-michael/13.jpg",
+    "cat": "Wedding",
+    "title": "Ximena & Michael",
+    "ratio": "2 / 3",
+    "album": "ximena-michael"
+  },
+  {
+    "type": "film",
+    "src": "/media/film-motion.mp4",
+    "poster": "/media/film-motion-poster.jpg",
+    "cat": "Motion graphics",
+    "title": "Noya - Vector Artwork",
+    "ratio": "16 / 9",
+    "vimeo": "1251492754/04dec7feb9",
     "alsoIn": [
       "Business"
     ]
   },
   {
     "type": "album",
-    "src": "/albums/hella-bae-running-team-shoot/10.jpg",
-    "cat": "Sports",
+    "src": "/albums/next-level-team-shoot/07.jpg",
+    "cat": "Headshots",
+    "title": "Next Level Fitness team shoot",
+    "ratio": "2 / 3",
+    "album": "next-level-team-shoot",
     "alsoIn": [
-      "Headshots"
-    ],
-    "title": "hella bae running",
-    "ratio": "3 / 2",
-    "album": "hella-bae-running-team-shoot"
+      "Business"
+    ]
   },
   {
     "type": "film",
@@ -100,16 +104,15 @@ export const GALLERY: GalleryItem[] = [
     ]
   },
   {
-    "type": "film",
-    "src": "/media/film-arik-armstead.mp4",
-    "poster": "/media/film-arik-armstead-poster.jpg",
-    "cat": "Testimonial",
+    "type": "album",
+    "src": "/albums/hella-bae-running-team-shoot/10.jpg",
+    "cat": "Sports",
     "alsoIn": [
-      "Business"
+      "Headshots"
     ],
-    "title": "Skin Refine Medspa - Arik Armstead",
-    "ratio": "9 / 16",
-    "vimeo": "1251419175/da5c0ca847"
+    "title": "hella bae running",
+    "ratio": "3 / 2",
+    "album": "hella-bae-running-team-shoot"
   },
   {
     "type": "photo",
@@ -119,52 +122,12 @@ export const GALLERY: GalleryItem[] = [
     "ratio": "2 / 3"
   },
   {
-    "type": "film",
-    "src": "/media/film-motion.mp4",
-    "poster": "/media/film-motion-poster.jpg",
-    "cat": "Motion graphics",
-    "title": "Noya - Vector Artwork",
-    "ratio": "16 / 9",
-    "vimeo": "1251492754/04dec7feb9",
-    "alsoIn": [
-      "Business"
-    ]
-  },
-  {
-    "type": "film",
-    "src": "/media/film-travel.mp4",
-    "poster": "/media/film-travel-poster.jpg",
-    "cat": "Travel",
-    "title": "Somewhere in Japan",
-    "ratio": "9 / 16",
-    "vimeo": "1251423007/3a917eecb7"
-  },
-  {
-    "type": "film",
-    "src": "/media/film-yosemite.mp4",
-    "poster": "/media/film-yosemite-poster.jpg",
-    "cat": "Travel",
-    "title": "Yosemite is where the wild whispers",
-    "ratio": "9 / 16",
-    "vimeo": "1251498267/c6045412f6"
-  },
-  {
     "type": "album",
-    "src": "/albums/next-level-team-shoot/07.jpg",
-    "cat": "Headshots",
-    "title": "Next Level Fitness team shoot",
+    "src": "/albums/chaithentic-product-shoot/01.jpg",
+    "cat": "Business",
+    "title": "Chaithentic",
     "ratio": "2 / 3",
-    "album": "next-level-team-shoot",
-    "alsoIn": [
-      "Business"
-    ]
-  },
-  {
-    "type": "photo",
-    "src": "/media/photo-pet.jpg",
-    "cat": "Pet",
-    "title": "Beauford",
-    "ratio": "3 / 2"
+    "album": "chaithentic-product-shoot"
   },
   {
     "type": "film",
@@ -177,29 +140,12 @@ export const GALLERY: GalleryItem[] = [
   },
   {
     "type": "film",
-    "src": "/media/film-studio-willow-glen.mp4",
-    "poster": "/media/film-studio-willow-glen-poster.jpg",
-    "cat": "Business",
-    "title": "Studio Willow Glen",
+    "src": "/media/film-michelle-alvin.mp4",
+    "poster": "/media/film-michelle-alvin-poster.jpg",
+    "cat": "Wedding",
+    "title": "Michelle & Alvin",
     "ratio": "9 / 16",
-    "vimeo": "1251415171/edf1829662"
-  },
-  {
-    "type": "film",
-    "src": "/media/film-illuminate.mp4",
-    "poster": "/media/film-illuminate-poster.jpg",
-    "cat": "Business",
-    "title": "Illuminate Plastic Surgery",
-    "ratio": "9 / 16",
-    "vimeo": "1251496466/5c72fb62d8"
-  },
-  {
-    "type": "album",
-    "src": "/albums/chaithentic-product-shoot/01.jpg",
-    "cat": "Business",
-    "title": "Chaithentic",
-    "ratio": "2 / 3",
-    "album": "chaithentic-product-shoot"
+    "vimeo": "1251494267/1a20830121"
   },
   {
     "type": "album",
@@ -208,6 +154,15 @@ export const GALLERY: GalleryItem[] = [
     "title": "Gladiator Repipe",
     "ratio": "2 / 3",
     "album": "gladiator-repipe-team-shoot"
+  },
+  {
+    "type": "film",
+    "src": "/media/film-travel.mp4",
+    "poster": "/media/film-travel-poster.jpg",
+    "cat": "Travel",
+    "title": "Somewhere in Japan",
+    "ratio": "9 / 16",
+    "vimeo": "1251423007/3a917eecb7"
   },
   {
     "type": "album",
@@ -219,5 +174,50 @@ export const GALLERY: GalleryItem[] = [
     "title": "Skin Refine Medspa",
     "ratio": "2 / 3",
     "album": "skin-refine-medspa-team-shoot"
+  },
+  {
+    "type": "film",
+    "src": "/media/film-studio-willow-glen.mp4",
+    "poster": "/media/film-studio-willow-glen-poster.jpg",
+    "cat": "Business",
+    "title": "Studio Willow Glen",
+    "ratio": "9 / 16",
+    "vimeo": "1251415171/edf1829662"
+  },
+  {
+    "type": "album",
+    "src": "/albums/next-level-class-shoot/03.jpg",
+    "cat": "Sports",
+    "title": "Next Level Fitness class shoot",
+    "ratio": "3 / 2",
+    "album": "next-level-class-shoot",
+    "alsoIn": [
+      "Business"
+    ]
+  },
+  {
+    "type": "film",
+    "src": "/media/film-yosemite.mp4",
+    "poster": "/media/film-yosemite-poster.jpg",
+    "cat": "Travel",
+    "title": "Yosemite is where the wild whispers",
+    "ratio": "9 / 16",
+    "vimeo": "1251498267/c6045412f6"
+  },
+  {
+    "type": "film",
+    "src": "/media/film-illuminate.mp4",
+    "poster": "/media/film-illuminate-poster.jpg",
+    "cat": "Business",
+    "title": "Illuminate Plastic Surgery",
+    "ratio": "9 / 16",
+    "vimeo": "1251496466/5c72fb62d8"
+  },
+  {
+    "type": "photo",
+    "src": "/media/photo-pet.jpg",
+    "cat": "Pet",
+    "title": "Beauford",
+    "ratio": "3 / 2"
   }
 ];
