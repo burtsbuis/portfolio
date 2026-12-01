@@ -105,7 +105,7 @@ export default function GalleryGrid() {
                         <rect x="0.65" y="2.65" width="8.7" height="8.7" />
                         <path d="M2.5 0.65h8.85v8.85" />
                       </svg>
-                      Album · {getAlbum(x.album!)?.photos.length ?? ''} photos
+                      <span className={styles.chipLead}>Album · </span>{getAlbum(x.album!)?.photos.length ?? ''} photos
                     </span>
                   </Link>
                 ) : x.type === 'photo' ? (

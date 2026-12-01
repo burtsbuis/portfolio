@@ -126,7 +126,24 @@
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  white-space: nowrap;
+  max-width: calc(100% - 24px);
   transition: background-color 0.2s;
+}
+.chipLead {
+  white-space: pre;
+}
+@media (max-width: 720px) {
+  .albumChip {
+    left: 8px;
+    bottom: 8px;
+    gap: 6px;
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+  .chipLead {
+    display: none;
+  }
 }
 .watch:focus-visible > span {
   background: var(--accent);
