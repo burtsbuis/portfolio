@@ -136,6 +136,44 @@
     background: var(--accent);
   }
 }
+.albumLink {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.albumLink img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.albumChip {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #111;
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: background-color 0.2s;
+}
+.albumLink:focus-visible .albumChip {
+  background: var(--accent);
+}
+.albumLink:focus-visible {
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  .albumLink:hover .albumChip {
+    background: var(--accent);
+  }
+  .albumLink:hover img {
+    transform: scale(1.03);
+  }
+}
 .item figcaption {
   display: flex;
   justify-content: space-between;

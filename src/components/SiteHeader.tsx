@@ -38,7 +38,7 @@ export default function SiteHeader() {
     (href === '/resume' && pathname === '/resume') ||
     (href === '/contact' && pathname === '/contact') ||
     (href === '/#work' && pathname.startsWith('/work')) ||
-    (href === '/gallery' && pathname === '/gallery');
+    (href === '/gallery' && pathname.startsWith('/gallery'));
 
   return (
     <>

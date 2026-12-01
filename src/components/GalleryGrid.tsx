@@ -1,10 +1,12 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useState } from 'react';
 import LoopVideo from './LoopVideo';
 import FilmPopup, { type Film } from './FilmPopup';
 import { GALLERY } from '@/content/gallery';
+import { getAlbum } from '@/content/albums';
 import styles from '@/app/gallery/gallery.module.css';
 
 type Kind = 'all' | 'photo' | 'film';
@@ -20,7 +22,8 @@ export default function GalleryGrid() {
   const [cat, setCat] = useState('All');
   const [film, setFilm] = useState<Film | null>(null);
 
-  const pool = GALLERY.filter((x) => type === 'all' || x.type === type);
+  // Albums count as photos for the Type filter.
+  const pool = GALLERY.filter((x) => type === 'all' || x.type === type || (type === 'photo' && x.type === 'album'));
   const cats = ['All', ...Array.from(new Set(pool.flatMap((x) => [x.cat, ...(x.alsoIn || [])])))];
   const shown = pool.filter((x) => cat === 'All' || x.cat === cat || x.alsoIn?.includes(cat));
 
@@ -94,7 +97,18 @@ export default function GalleryGrid() {
           {shown.map((x) => (
             <figure key={x.src} className={styles.item}>
               <div className={styles.frame} style={{ aspectRatio: x.ratio }}>
-                {x.type === 'photo' ? (
+                {x.type === 'album' ? (
+                  <Link href={`/gallery/${x.album}`} className={styles.albumLink} aria-label={`${x.title}: view album`}>
+                    <Image src={x.src} alt="" fill sizes="(max-width: 720px) 50vw, 33vw" style={{ objectFit: 'cover' }} />
+                    <span className={styles.albumChip}>
+                      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.3">
+                        <rect x="0.65" y="2.65" width="8.7" height="8.7" />
+                        <path d="M2.5 0.65h8.85v8.85" />
+                      </svg>
+                      Album · {getAlbum(x.album!)?.photos.length ?? ''} photos
+                    </span>
+                  </Link>
+                ) : x.type === 'photo' ? (
                   <Image src={x.src} alt={x.title} fill sizes="(max-width: 720px) 50vw, 33vw" style={{ objectFit: 'cover' }} />
                 ) : (
                   <>
@@ -118,7 +132,7 @@ export default function GalleryGrid() {
               <figcaption>
                 <span className={styles.title}>{x.title}</span>
                 <span className={styles.meta}>
-                  {[x.cat, ...(x.alsoIn || [])].join(', ')} · {x.type === 'photo' ? 'Photo' : 'Film'}
+                  {[x.cat, ...(x.alsoIn || [])].join(', ')} · {x.type === 'film' ? 'Film' : x.type === 'album' ? 'Album' : 'Photo'}
                 </span>
               </figcaption>
             </figure>

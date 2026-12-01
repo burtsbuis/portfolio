@@ -1,6 +1,7 @@
 // Generated from the design canvas. Add a Vimeo ID to any film and the pop-up embeds the full film.
 export type GalleryItem = {
-  type: "photo" | "film";
+  /** "album" tiles link to /gallery/<album> */
+  type: "photo" | "film" | "album";
   src: string;
   poster?: string;
   cat: string;
@@ -9,6 +10,7 @@ export type GalleryItem = {
   title: string;
   ratio: string;
   vimeo?: string;
+  album?: string;
 };
 
 export const GALLERY: GalleryItem[] = [
@@ -122,11 +124,12 @@ export const GALLERY: GalleryItem[] = [
     "vimeo": "1251498267/c6045412f6"
   },
   {
-    "type": "photo",
-    "src": "/media/photo-headshot.jpg",
+    "type": "album",
+    "src": "/albums/next-level-team-shoot/07.jpg",
     "cat": "Headshots",
-    "title": "Taylor at Next Level",
-    "ratio": "2 / 3"
+    "title": "Next Level Fitness team shoot",
+    "ratio": "2 / 3",
+    "album": "next-level-team-shoot"
   },
   {
     "type": "photo",

@@ -1,0 +1,142 @@
+.head {
+  padding: 40px 0 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.back {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.head h1 {
+  max-width: 1200px;
+  font-size: clamp(48px, 7.5vw, 120px);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  font-weight: 600;
+}
+.meta {
+  display: flex;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.intro {
+  max-width: 640px;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--body);
+}
+
+/* Centered column, narrower than the page: portraits two across, landscapes full width. */
+.grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--tile);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.tile:focus-visible {
+  outline-offset: -3px;
+}
+
+.end {
+  max-width: 1040px;
+  margin: 120px auto 0;
+  padding-top: 40px;
+  border-top: 1px solid var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+.end > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.end h2 {
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.endActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Full-screen viewer */
+.viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  touch-action: pan-y;
+}
+.viewerPhoto {
+  position: relative;
+  max-width: 92vw;
+}
+.viewer figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #f2f2ee;
+}
+.count {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #a8a8a2;
+}
+.navBtns {
+  display: flex;
+  gap: 8px;
+}
+.nav {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #f2f2ee;
+  background: transparent;
+  color: #f2f2ee;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (hover: hover) {
+  .nav:hover {
+    background: #f2f2ee;
+    color: #111;
+  }
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .end {
+    margin-top: 80px;
+  }
+}
