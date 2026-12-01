@@ -105,7 +105,7 @@ export default function PrivacyPage() {
           <h2>Your choices</h2>
           <div className={styles.text}>
             <p>
-              You can ask to see what I have about you, correct it, or have it deleted. Send a note through the <Link href="/contact">contact form</Link> and
+              You can ask to see what I have about you, correct it, or have it deleted. Send a note through the <Link href="/contact?work=other">contact form</Link> (choose “Something else”) and
               I’ll take care of it promptly.
             </p>
           </div>

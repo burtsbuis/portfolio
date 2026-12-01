@@ -6,6 +6,7 @@ export const WORK_TYPES = [
   { value: 'video', label: 'Video' },
   { value: 'fitness', label: 'Fitness' },
   { value: 'coffee', label: 'Coffee' },
+  { value: 'other', label: 'Something else' },
 ] as const;
 
 export type WorkType = (typeof WORK_TYPES)[number]['value'];
