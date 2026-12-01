@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { formatPhone, validate, WORK_TYPES, MIN_MESSAGE, type ContactFields } from '@/lib/contact';
@@ -167,7 +168,10 @@ export default function ContactForm() {
           <span aria-hidden="true" className="dot">
             *
           </span>{' '}
-          Required
+          Required ·{' '}
+          <Link href="/privacy" className={styles.noteLink}>
+            Privacy
+          </Link>
         </span>
         <button type="submit" className="btn btn-p" disabled={status === 'sending'}>
           {status === 'sending' ? 'Sending…' : 'Send message'} <span className="arr" aria-hidden="true">→</span>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import Overlay from './Overlay';
 import styles from './ResumeDownload.module.css';
 
@@ -108,6 +109,9 @@ export default function ResumeDownload({ jend }: { jend?: boolean }) {
                 <button type="submit" className="btn btn-p" disabled={status === 'sending'}>
                   {status === 'sending' ? 'Getting it ready…' : 'Download PDF'} <span aria-hidden="true">↓</span>
                 </button>
+                <p className={styles.fine}>
+                  Used only to follow up, never shared. <Link href="/privacy">Privacy</Link>
+                </p>
               </form>
             )}
           </div>

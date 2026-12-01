@@ -13,6 +13,7 @@ export default function SiteFooter() {
           <a href={SITE.linkedin}>LinkedIn</a>
           <a href={SITE.github}>GitHub</a>
           <a href={SITE.instagram}>Instagram</a>
+          <Link href="/privacy">Privacy</Link>
         </span>
         <span>* Designed, built, and shipped by me on GitHub, Supabase &amp; Vercel</span>
       </div>
