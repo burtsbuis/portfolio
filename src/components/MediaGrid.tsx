@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useState } from 'react';
 import LoopVideo from './LoopVideo';
 import FilmPopup, { type Film } from './FilmPopup';
@@ -26,6 +27,7 @@ export default function MediaGrid({ items, ratio }: { items: Media[]; ratio: str
             ) : (
               <LoopVideo src={m.src} poster={m.poster} label={m.alt} />
             )}
+            {m.kind === 'photo' && m.href ? <Link href={m.href} className={styles.filmOpen} aria-label={`${m.label}: view album`} /> : null}
             {m.kind === 'film' && m.title ? (
               <button
                 type="button"

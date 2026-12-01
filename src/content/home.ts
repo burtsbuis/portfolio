@@ -20,10 +20,10 @@ export const CASE_CARDS = [
 ];
 
 export type Media =
-  | { kind: 'photo'; src: string; alt: string; label?: string; pos?: string }
+  | { kind: 'photo'; src: string; alt: string; label?: string; pos?: string; href?: string }
   | { kind: 'film'; src: string; poster: string; alt: string; label?: string; title?: string; ratio?: string; vimeo?: string };
 
-const photo = (src: string, label: string, alt: string, pos?: string): Media => ({ kind: 'photo', src, label, alt, pos });
+const photo = (src: string, label: string, alt: string, pos?: string, href?: string): Media => ({ kind: 'photo', src, label, alt, pos, href });
 const film = (src: string, poster: string, label: string, alt: string, title?: string, ratio?: string, vimeo?: string): Media => ({ kind: 'film', src, poster, label, alt, title, ratio, vimeo });
 
 export type Cta = { text: string; short: string; href: string; primary: boolean; external?: boolean };
@@ -71,7 +71,7 @@ export const QUESTS: Quest[] = [
           photo('/media/photo-wedding.jpg', 'Wedding', 'Couple walking down the grand staircase at San Francisco City Hall'),
           photo('/media/photo-sports.jpg', 'Sports', 'Club volleyball player tossing the ball to serve'),
           photo('/media/photo-travel.jpg', 'Travel', 'Three kids watching the trains from a railing in Tokyo'),
-          photo('/media/photo-headshot.jpg', 'Headshots', 'Portrait of a trainer at Next Level gym'),
+          photo('/albums/next-level-team-shoot/07.jpg', 'Headshots', 'Sarah riding piggyback on Taylor at Next Level Fitness', 'center 40%', '/gallery/next-level-team-shoot'),
           photo('/media/photo-family.jpg', 'Family', 'Family portrait on a wooden bridge in autumn light'),
           photo('/media/photo-pet.jpg', 'Pet', 'Beauford, a smiling white Samoyed, on green grass'),
         ],
