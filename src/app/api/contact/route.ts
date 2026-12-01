@@ -1,6 +1,7 @@
 import { inboxFor, validate, WORK_TYPES, type ContactFields } from '@/lib/contact';
 import { INBOX_MAIN, INBOX_MEDIA } from '@/lib/inboxes';
-import { env, sendMail, supabaseInsert } from '@/lib/server';
+import { verifyProof } from '@/lib/altcha';
+import { env, sendMail, supabaseCountRecent, supabaseInsert } from '@/lib/server';
 
 /**
  * Contact form endpoint.
@@ -10,7 +11,7 @@ import { env, sendMail, supabaseInsert } from '@/lib/server';
  * Either step can be switched off by leaving its environment variables unset, but at least one must be on.
  */
 export async function POST(req: Request) {
-  let body: Partial<ContactFields> & { company?: string };
+  let body: Partial<ContactFields> & { company?: string; proof?: string };
   try {
     body = await req.json();
   } catch {
@@ -29,6 +30,20 @@ export async function POST(req: Request) {
   };
   const errors = validate(f);
   if (Object.keys(errors).length) return Response.json({ ok: false, errors }, { status: 422 });
+
+  // Proof-of-work: stops scripted submissions.
+  if (!(await verifyProof(body.proof))) {
+    return Response.json({ ok: false, error: 'We couldn’t verify that request. Refresh the page and try again.' }, { status: 403 });
+  }
+
+  // Rate limits: 3 messages per email per hour, 20 site-wide per 10 minutes. Fails open if Supabase is down.
+  const [mine, recent] = await Promise.all([
+    supabaseCountRecent('contact_messages', 60, { email: f.email.trim() }),
+    supabaseCountRecent('contact_messages', 10),
+  ]);
+  if ((mine ?? 0) >= 3 || (recent ?? 0) >= 20) {
+    return Response.json({ ok: false, error: 'You’ve sent a few messages already. Please try again in a little while.' }, { status: 429 });
+  }
 
   const inbox = inboxFor(f.work);
   const to = inbox === 'media' ? INBOX_MEDIA : INBOX_MAIN;

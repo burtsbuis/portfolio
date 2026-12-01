@@ -50,9 +50,34 @@ export async function sendMail(opts: { to: string; subject: string; text: string
   }
 }
 
+/**
+ * How many rows in a table match simple equality filters within the last `minutes`.
+ * Returns null if Supabase isn't reachable, so callers can fail open rather than block real people.
+ */
+export async function supabaseCountRecent(table: string, minutes: number, eq: Record<string, string> = {}) {
+  const { supabaseUrl, supabaseKey } = env();
+  if (!supabaseUrl || !supabaseKey) return null;
+  const q = new URLSearchParams({ select: 'id', created_at: `gte.${new Date(Date.now() - minutes * 60_000).toISOString()}` });
+  for (const [k, v] of Object.entries(eq)) q.set(k, `eq.${v}`);
+  try {
+    const r = await fetch(`${supabaseUrl}/rest/v1/${table}?${q}`, {
+      method: 'HEAD',
+      headers: {
+        apikey: supabaseKey,
+        ...(supabaseKey.startsWith('eyJ') ? { Authorization: `Bearer ${supabaseKey}` } : {}),
+        Prefer: 'count=exact',
+      },
+    });
+    const total = Number(r.headers.get('content-range')?.split('/')[1]);
+    return r.ok && Number.isFinite(total) ? total : null;
+  } catch {
+    return null;
+  }
+}
+
 // ---- Short-lived download tokens (HMAC-signed expiry; no database needed) ----
 
-function secret() {
+export function secret() {
   return process.env.DOWNLOAD_SECRET || env().supabaseKey || env().smtpPass || '';
 }
 

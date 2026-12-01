@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { takeProof, warmProof } from '@/lib/proof';
 import Overlay from './Overlay';
 import styles from './ResumeDownload.module.css';
 
@@ -29,6 +30,7 @@ export default function ResumeDownload({ jend }: { jend?: boolean }) {
     setErr('');
     setStatus('idle');
     setOpen(true);
+    warmProof();
   };
 
   async function submit(e: React.FormEvent) {
@@ -40,7 +42,8 @@ export default function ResumeDownload({ jend }: { jend?: boolean }) {
     }
     setStatus('sending');
     try {
-      const r = await fetch('/api/resume', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: v, company }) });
+      const proof = await takeProof();
+      const r = await fetch('/api/resume', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: v, company, proof }) });
       const data = await r.json();
       if (!r.ok || !data.url) throw new Error(data.error || 'failed');
       try {

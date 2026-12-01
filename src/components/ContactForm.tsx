@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { formatPhone, validate, WORK_TYPES, MIN_MESSAGE, type ContactFields } from '@/lib/contact';
+import { takeProof, warmProof } from '@/lib/proof';
 import styles from '@/app/contact/contact.module.css';
 
 const EMPTY: ContactFields = { name: '', email: '', phone: '', work: '', msg: '' };
@@ -17,6 +18,7 @@ export default function ContactForm() {
   const [tried, setTried] = useState(false);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [company, setCompany] = useState(''); // honeypot
+  const [errMsg, setErrMsg] = useState('');
 
   const err = validate(f);
   const msgLen = f.msg.trim().length;
@@ -32,13 +34,18 @@ export default function ContactForm() {
       return;
     }
     setStatus('sending');
+    setErrMsg('');
     try {
+      const proof = await takeProof();
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...f, company }),
+        body: JSON.stringify({ ...f, company, proof }),
       });
-      setStatus(res.ok ? 'sent' : 'error');
+      if (res.ok) return setStatus('sent');
+      const data = await res.json().catch(() => ({}));
+      setErrMsg(typeof data.error === 'string' && res.status !== 502 && res.status !== 503 ? data.error : '');
+      setStatus('error');
     } catch {
       setStatus('error');
     }
@@ -98,10 +105,10 @@ export default function ContactForm() {
   });
 
   return (
-    <form noValidate onSubmit={submit} aria-label="Contact form" className={styles.form}>
+    <form noValidate onSubmit={submit} onFocus={warmProof} aria-label="Contact form" className={styles.form}>
       <p aria-live="assertive" className={styles.summary}>
         {tried && errCount ? (errCount === 1 ? '1 field needs attention.' : `${errCount} fields need attention.`) : ''}
-        {status === 'error' ? 'Something went wrong sending that. Please try again in a moment.' : ''}
+        {status === 'error' ? errMsg || 'Something went wrong sending that. Please try again in a moment.' : ''}
       </p>
       <div className={styles.pair}>
         {field('name', 'Name', true, <input {...common('name')} type="text" autoComplete="name" required aria-required onChange={(e) => set('name', e.target.value)} />)}

@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { SITE } from '@/content/site';
 import { INBOX_MAIN } from '@/lib/inboxes';
-import { sendMail, signToken, supabaseInsert, verifyToken } from '@/lib/server';
+import { verifyProof } from '@/lib/altcha';
+import { sendMail, signToken, supabaseCountRecent, supabaseInsert, verifyToken } from '@/lib/server';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
 
@@ -11,7 +12,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
  * GET ?t=token            -> the PDF, as a download, marked noindex.
  */
 export async function POST(req: Request) {
-  let body: { email?: string; company?: string };
+  let body: { email?: string; company?: string; proof?: string };
   try {
     body = await req.json();
   } catch {
@@ -26,6 +27,16 @@ export async function POST(req: Request) {
   if (!process.env.DOWNLOAD_SECRET && !process.env.SUPABASE_SERVICE_ROLE_KEY && !process.env.GMAIL_APP_PASSWORD) {
     console.error('Resume download: no secret configured.');
     return Response.json({ ok: false, error: 'Downloads are unavailable right now.' }, { status: 503 });
+  }
+
+  if (!(await verifyProof(body.proof))) {
+    return Response.json({ ok: false, error: 'We couldn’t verify that request. Refresh the page and try again.' }, { status: 403 });
+  }
+
+  // Rate limits: 5 per email per hour, 30 site-wide per 10 minutes. Fails open if Supabase is down.
+  const [mine, recent] = await Promise.all([supabaseCountRecent('resume_requests', 60, { email }), supabaseCountRecent('resume_requests', 10)]);
+  if ((mine ?? 0) >= 5 || (recent ?? 0) >= 30) {
+    return Response.json({ ok: false, error: 'Too many downloads right now. Please try again in a little while.' }, { status: 429 });
   }
 
   await Promise.all([
