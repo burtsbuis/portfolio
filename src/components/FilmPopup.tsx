@@ -1,5 +1,6 @@
 'use client';
 
+import { catList } from '@/lib/cats';
 import Link from 'next/link';
 import Overlay from './Overlay';
 import LoopVideo from './LoopVideo';
@@ -17,7 +18,7 @@ function vimeoSrc(v: string) {
   return `https://player.vimeo.com/video/${id}?${q}`;
 }
 
-export type Film = { src: string; poster?: string; title: string; cat: string; ratio: string; vimeo?: string };
+export type Film = { src: string; poster?: string; title: string; cat: string; alsoIn?: readonly string[]; ratio: string; vimeo?: string };
 
 /** Plays the full film from Vimeo when there's an ID, otherwise the clip. */
 export default function FilmPopup({ film, onClose }: { film: Film; onClose: () => void }) {
@@ -39,7 +40,7 @@ export default function FilmPopup({ film, onClose }: { film: Film; onClose: () =
         </div>
         <figcaption>
           <span className={styles.title}>{film.title}</span>
-          <span className={styles.meta}>{film.cat} · Film</span>
+          <span className={styles.meta}>{catList(film)} · Film</span>
         </figcaption>
         <Link href="/contact?work=video" className={`btn btn-p ${styles.cta}`}>
           Want a film like this? Let’s talk <span className="arr" aria-hidden="true">→</span>
