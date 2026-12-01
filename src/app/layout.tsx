@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 };
 
 // Runs before first paint so a saved theme or motion choice never flashes.
-const prefsScript = `try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('theme'),m=localStorage.getItem('motion');if(t==='dark')d.dataset.theme='dark';if(m==='off')d.dataset.motion='off'}catch(e){}`;
+const prefsScript = `try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('theme'),m=localStorage.getItem('motion');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))d.dataset.theme='dark';if(m==='off')d.dataset.motion='off'}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

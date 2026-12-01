@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { SITE } from '@/content/site';
 
 const SUN = (
@@ -40,6 +40,23 @@ export default function TopBar() {
   const dark = useSyncExternalStore(subscribePrefs, () => document.documentElement.dataset.theme === 'dark', () => false);
   const motionOff = useSyncExternalStore(subscribePrefs, () => document.documentElement.dataset.motion === 'off', () => false);
   const time = useSyncExternalStore(subscribeClock, pacificTime, () => '');
+
+  // Until the visitor picks a theme here, follow their device's light/dark setting, live.
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => {
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch {}
+      if (saved) return;
+      if (mq.matches) document.documentElement.dataset.theme = 'dark';
+      else delete document.documentElement.dataset.theme;
+      window.dispatchEvent(new Event(PREFS_EVENT));
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const pickTheme = (next: boolean) => {
     if (next) document.documentElement.dataset.theme = 'dark';
