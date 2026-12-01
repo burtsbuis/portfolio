@@ -48,11 +48,11 @@ export const GALLERY: GalleryItem[] = [
   },
   {
     "type": "album",
-    "src": "/albums/next-level-class/03.jpg",
+    "src": "/albums/next-level-class-shoot/03.jpg",
     "cat": "Sports",
     "title": "Next Level Fitness class shoot",
     "ratio": "3 / 2",
-    "album": "next-level-class"
+    "album": "next-level-class-shoot"
   },
   {
     "type": "film",
@@ -64,11 +64,12 @@ export const GALLERY: GalleryItem[] = [
     "vimeo": "1251424164/34720d6690"
   },
   {
-    "type": "photo",
-    "src": "/media/photo-family.jpg",
+    "type": "album",
+    "src": "/albums/shah-family-shoot/01.jpg",
     "cat": "Family",
-    "title": "The Shah family",
-    "ratio": "3 / 2"
+    "title": "Shah family shoot",
+    "ratio": "3 / 2",
+    "album": "shah-family-shoot"
   },
   {
     "type": "film",

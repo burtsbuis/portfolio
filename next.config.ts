@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/api/resume': ['./private/**/*'],
   },
+  // Renamed album pages keep working at their old addresses.
+  async redirects() {
+    return [{ source: '/gallery/next-level-class', destination: '/gallery/next-level-class-shoot', permanent: true }];
+  },
 };
 
 export default nextConfig;

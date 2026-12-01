@@ -15,7 +15,8 @@ export type Album = {
 const p = (slug: string, file: string, alt: string, w = 1600, h = 2400): AlbumPhoto => ({ src: `/albums/${slug}/${file}`, w, h, alt });
 
 const NL = 'next-level-team-shoot';
-const NC = 'next-level-class';
+const NC = 'next-level-class-shoot';
+const SF = 'shah-family-shoot';
 
 export const ALBUMS: Album[] = [
   {
@@ -58,6 +59,26 @@ export const ALBUMS: Album[] = [
       p(NC, '12.jpg', 'Member squatting a barbell as a coach looks on'),
       p(NC, '13.jpg', 'Member pressing overhead under the Next Level sign'),
       p(NC, '14.jpg', 'Coach watching a member on the bench'),
+    ],
+  },
+  {
+    slug: SF,
+    title: 'Shah family shoot',
+    cat: 'Family',
+    cover: 0,
+    intro: 'The Shah family takes family photos every year for Christmas. This year was no different.',
+    photos: [
+      p(SF, '01.jpg', "The Shah family on a wooden footbridge, the dog in Dad's arms", 2400, 1600),
+      p(SF, '02.jpg', "Dad laughing with the dog as the family gathers close", 2400, 1600),
+      p(SF, '03.jpg', "The family walking the footbridge with the dog on a leash"),
+      p(SF, '04.jpg', "The family sitting on the bridge railing"),
+      p(SF, '05.jpg', "The son sitting on the bridge railing"),
+      p(SF, '06.jpg', "The son standing on the bridge, arms crossed"),
+      p(SF, '07.jpg', "The daughter leaning against the bridge frame, smiling"),
+      p(SF, '08.jpg', "The daughter leaning on the railing in a striped sweater", 2400, 1600),
+      p(SF, '09.jpg', "The daughter smiling with arms crossed"),
+      p(SF, '10.jpg', "Mom hugging the daughter from behind"),
+      p(SF, '11.jpg', "The family walking away across the bridge into the sun", 2400, 1600),
     ],
   },
 ];

@@ -72,7 +72,7 @@ export const QUESTS: Quest[] = [
           photo('/media/photo-sports.jpg', 'Sports', 'Club volleyball player tossing the ball to serve'),
           photo('/media/photo-travel.jpg', 'Travel', 'Three kids watching the trains from a railing in Tokyo'),
           photo('/albums/next-level-team-shoot/07.jpg', 'Headshots', 'Sarah riding piggyback on Taylor at Next Level Fitness', 'center 40%', '/gallery/next-level-team-shoot'),
-          photo('/media/photo-family.jpg', 'Family', 'Family portrait on a wooden bridge in autumn light'),
+          photo('/media/photo-family.jpg', 'Family', 'The Shah family on a wooden bridge in autumn light', undefined, '/gallery/shah-family-shoot'),
           photo('/media/photo-pet.jpg', 'Pet', 'Beauford, a smiling white Samoyed, on green grass'),
         ],
       },
