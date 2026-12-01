@@ -37,7 +37,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ slug: st
           <span className="dot">.</span>
         </h1>
         <div className={`rise rise-2 ${styles.meta}`}>
-          <span>{a.cat}</span>
+          <span>{[a.cat, ...(a.alsoIn || [])].join(', ')}</span>
           <span>{a.photos.length} photos</span>
         </div>
         {a.intro ? <p className={`rise rise-2 ${styles.intro}`}>{a.intro}</p> : null}

@@ -6,6 +6,8 @@ export type Album = {
   slug: string;
   title: string;
   cat: string;
+  /** Extra categories the album also shows up under. */
+  alsoIn?: string[];
   /** Index into photos for the gallery tile and share image. */
   cover: number;
   intro?: string;
@@ -19,14 +21,16 @@ const NC = 'next-level-class-shoot';
 const SF = 'shah-family-shoot';
 const CH = 'chaithentic-product-shoot';
 const GR = 'gladiator-repipe-team-shoot';
+const SR = 'skin-refine-medspa-team-shoot';
 
 export const ALBUMS: Album[] = [
   {
     slug: NL,
     title: 'Next Level Fitness team shoot',
     cat: 'Headshots',
+    alsoIn: ['Business'],
     cover: 6,
-    intro: 'Team portraits for Next Level Fitness in San Jose, marking a new era for the small business gym.',
+    intro: 'Marking a new era for the small business gym.',
     photos: [
       p(NL, '01.jpg', 'Coach Kaleb smiling with arms crossed under the Next Level sign'),
       p(NL, '02.jpg', 'Coach Miguel smiling, arms crossed'),
@@ -44,6 +48,7 @@ export const ALBUMS: Album[] = [
     slug: NC,
     title: 'Next Level Fitness class shoot',
     cat: 'Sports',
+    alsoIn: ['Business'],
     cover: 2,
     intro: 'Action shots of a typical Next Level Fitness class.',
     photos: [
@@ -115,6 +120,23 @@ export const ALBUMS: Album[] = [
       p(GR, '08.jpg', "Technician in the driver\u2019s seat of a Gladiator Repipe van"),
       p(GR, '09.jpg', "The team in a morning meeting at the whiteboard", 2400, 1600),
       p(GR, '10.jpg', "The full Gladiator Repipe team in front of the vans", 2400, 1600),
+    ],
+  },
+  {
+    slug: SR,
+    title: 'Skin Refine Medspa',
+    cat: 'Business',
+    alsoIn: ['Headshots'],
+    cover: 0,
+    intro: 'Aestheticians deserve to be highlighted, too.',
+    photos: [
+      p(SR, '01.jpg', "Aesthetician with long curls against a blue velvet backdrop"),
+      p(SR, '02.jpg', "Aesthetician in scrubs seated in a velvet chair"),
+      p(SR, '03.jpg', "Aesthetician in a black turtleneck seated in a velvet chair"),
+      p(SR, '04.jpg', "Aesthetician smiling against the blue backdrop"),
+      p(SR, '05.jpg', "Aesthetician smiling in a dark button-up"),
+      p(SR, '06.jpg', "Aesthetician in a black blazer seated in a velvet chair"),
+      p(SR, '07.jpg', "Aesthetician smiling, seated in a velvet chair"),
     ],
   },
 ];

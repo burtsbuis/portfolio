@@ -52,7 +52,10 @@ export const GALLERY: GalleryItem[] = [
     "cat": "Sports",
     "title": "Next Level Fitness class shoot",
     "ratio": "3 / 2",
-    "album": "next-level-class-shoot"
+    "album": "next-level-class-shoot",
+    "alsoIn": [
+      "Business"
+    ]
   },
   {
     "type": "film",
@@ -138,7 +141,10 @@ export const GALLERY: GalleryItem[] = [
     "cat": "Headshots",
     "title": "Next Level Fitness team shoot",
     "ratio": "2 / 3",
-    "album": "next-level-team-shoot"
+    "album": "next-level-team-shoot",
+    "alsoIn": [
+      "Business"
+    ]
   },
   {
     "type": "photo",
@@ -189,5 +195,16 @@ export const GALLERY: GalleryItem[] = [
     "title": "Gladiator Repipe",
     "ratio": "2 / 3",
     "album": "gladiator-repipe-team-shoot"
+  },
+  {
+    "type": "album",
+    "src": "/albums/skin-refine-medspa-team-shoot/01.jpg",
+    "cat": "Business",
+    "alsoIn": [
+      "Headshots"
+    ],
+    "title": "Skin Refine Medspa",
+    "ratio": "2 / 3",
+    "album": "skin-refine-medspa-team-shoot"
   }
 ];
