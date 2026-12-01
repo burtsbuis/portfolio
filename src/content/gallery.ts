@@ -67,7 +67,7 @@ export const GALLERY: GalleryItem[] = [
     "type": "album",
     "src": "/albums/shah-family-shoot/01.jpg",
     "cat": "Family",
-    "title": "Shah family shoot",
+    "title": "The Shah family",
     "ratio": "3 / 2",
     "album": "shah-family-shoot"
   },
@@ -173,5 +173,13 @@ export const GALLERY: GalleryItem[] = [
     "title": "Illuminate Plastic Surgery",
     "ratio": "9 / 16",
     "vimeo": "1251496466/5c72fb62d8"
+  },
+  {
+    "type": "album",
+    "src": "/albums/chaithentic-product-shoot/01.jpg",
+    "cat": "Business",
+    "title": "Chaithentic",
+    "ratio": "2 / 3",
+    "album": "chaithentic-product-shoot"
   }
 ];

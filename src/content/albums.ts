@@ -17,6 +17,7 @@ const p = (slug: string, file: string, alt: string, w = 1600, h = 2400): AlbumPh
 const NL = 'next-level-team-shoot';
 const NC = 'next-level-class-shoot';
 const SF = 'shah-family-shoot';
+const CH = 'chaithentic-product-shoot';
 
 export const ALBUMS: Album[] = [
   {
@@ -63,7 +64,7 @@ export const ALBUMS: Album[] = [
   },
   {
     slug: SF,
-    title: 'Shah family shoot',
+    title: 'The Shah family',
     cat: 'Family',
     cover: 0,
     intro: 'The Shah family takes family photos every year for Christmas. This year was no different.',
@@ -79,6 +80,21 @@ export const ALBUMS: Album[] = [
       p(SF, '09.jpg', "The daughter smiling with arms crossed"),
       p(SF, '10.jpg', "Mom hugging the daughter from behind"),
       p(SF, '11.jpg', "The family walking away across the bridge into the sun", 2400, 1600),
+    ],
+  },
+  {
+    slug: CH,
+    title: 'Chaithentic',
+    cat: 'Business',
+    cover: 0,
+    intro: 'Did you know it’s just “chai”? Not “chai tea.” In Hindi, chai means “tea.”',
+    photos: [
+      p(CH, '01.jpg', "Hot chai poured from a glass pot into a cup against a blue backdrop"),
+      p(CH, '02.jpg', "A hand lifting a square of chai cake from a stack on a cake stand"),
+      p(CH, '03.jpg', "Squares of chai cake on a marble board with rosemary and lavender", 2400, 1600),
+      p(CH, '04.jpg', "A cup of chai on a saucer surrounded by bowls of whole spices", 2400, 1600),
+      p(CH, '05.jpg', "Cardamom pods and loose tea spilling from a white tin onto blue velvet"),
+      p(CH, '06.jpg', "Bowls of loose chai, cardamom, cloves, and sugar on blue velvet", 2400, 1600),
     ],
   },
 ];
