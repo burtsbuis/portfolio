@@ -22,6 +22,7 @@ const SF = 'shah-family-shoot';
 const CH = 'chaithentic-product-shoot';
 const GR = 'gladiator-repipe-team-shoot';
 const SR = 'skin-refine-medspa-team-shoot';
+const HB = 'hella-bae-running-team-shoot';
 
 export const ALBUMS: Album[] = [
   {
@@ -137,6 +138,31 @@ export const ALBUMS: Album[] = [
       p(SR, '05.jpg', "Aesthetician smiling in a dark button-up"),
       p(SR, '06.jpg', "Aesthetician in a black blazer seated in a velvet chair"),
       p(SR, '07.jpg', "Aesthetician smiling, seated in a velvet chair"),
+    ],
+  },
+  {
+    slug: HB,
+    title: 'hella bae running',
+    cat: 'Sports',
+    alsoIn: ['Headshots'],
+    cover: 9,
+    intro: 'Hella running for hella bae.',
+    photos: [
+      p(HB, '01.jpg', "Runner in a cap smiling in front of the Palace of Fine Arts colonnade"),
+      p(HB, '02.jpg', "Runner smiling with arms crossed at the Palace of Fine Arts"),
+      p(HB, '03.jpg', "Runner smiling with hands on hips at the Palace of Fine Arts"),
+      p(HB, '04.jpg', "Runner in a hella bae running tee smiling at the colonnade"),
+      p(HB, '05.jpg', "Runner in a hella bae running tank, hand on hip"),
+      p(HB, '06.jpg', "Runner smiling with hands clasped in front of the columns"),
+      p(HB, '07.jpg', "Runner smiling with arms crossed in front of the columns"),
+      p(HB, '08.jpg', "The hella bae running crew posed in two rows at the colonnade", 2400, 1600),
+      p(HB, '09.jpg', "Six crew members arm in arm at the Palace of Fine Arts", 2400, 1600),
+      p(HB, '10.jpg', "The crew holding the hella bae running banner with the Golden Gate Bridge behind", 2400, 1600),
+      p(HB, '11.jpg', "Runner mid-stride on a tree-lined path"),
+      p(HB, '12.jpg', "Runner striding along the road by the bay"),
+      p(HB, '13.jpg', "Black-and-white shot of a runner passing the lagoon", 2400, 1500),
+      p(HB, '14.jpg', "The crew running together along a curving path", 2400, 1600),
+      p(HB, '15.jpg', "Runners closing in on the camera along the path", 2400, 1600),
     ],
   },
 ];

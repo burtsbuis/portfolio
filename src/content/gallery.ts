@@ -58,6 +58,17 @@ export const GALLERY: GalleryItem[] = [
     ]
   },
   {
+    "type": "album",
+    "src": "/albums/hella-bae-running-team-shoot/10.jpg",
+    "cat": "Sports",
+    "alsoIn": [
+      "Headshots"
+    ],
+    "title": "hella bae running",
+    "ratio": "3 / 2",
+    "album": "hella-bae-running-team-shoot"
+  },
+  {
     "type": "film",
     "src": "/media/film-drone.mp4",
     "poster": "/media/film-drone-poster.jpg",
