@@ -79,6 +79,9 @@ export const GALLERY: GalleryItem[] = [
     "src": "/media/film-drone.mp4",
     "poster": "/media/film-drone-poster.jpg",
     "cat": "Drone",
+    "alsoIn": [
+      "Travel"
+    ],
     "title": "Iceland from above",
     "ratio": "9 / 16",
     "vimeo": "1251424164/34720d6690"

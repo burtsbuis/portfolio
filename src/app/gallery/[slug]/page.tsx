@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { catList } from '@/lib/cats';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AlbumGrid from '@/components/AlbumGrid';
@@ -37,7 +38,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ slug: st
           <span className="dot">.</span>
         </h1>
         <div className={`rise rise-2 ${styles.meta}`}>
-          <span>{[a.cat, ...(a.alsoIn || [])].join(', ')}</span>
+          <span>{catList(a)}</span>
           <span>{a.photos.length} photos</span>
         </div>
         {a.intro ? <p className={`rise rise-2 ${styles.intro}`}>{a.intro}</p> : null}
