@@ -40,11 +40,12 @@ export const GALLERY: GalleryItem[] = [
     "vimeo": "1251494267/1a20830121"
   },
   {
-    "type": "photo",
-    "src": "/media/photo-sports.jpg",
+    "type": "album",
+    "src": "/albums/academy-volleyball/05.jpg",
     "cat": "Sports",
-    "title": "Club volleyball",
-    "ratio": "2 / 3"
+    "title": "Academy Volleyball",
+    "ratio": "2 / 3",
+    "album": "academy-volleyball"
   },
   {
     "type": "album",

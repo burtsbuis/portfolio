@@ -23,6 +23,7 @@ const CH = 'chaithentic-product-shoot';
 const GR = 'gladiator-repipe-team-shoot';
 const SR = 'skin-refine-medspa-team-shoot';
 const HB = 'hella-bae-running-team-shoot';
+const AV = 'academy-volleyball';
 
 export const ALBUMS: Album[] = [
   {
@@ -163,6 +164,35 @@ export const ALBUMS: Album[] = [
       p(HB, '13.jpg', "Black-and-white shot of a runner passing the lagoon", 2400, 1500),
       p(HB, '14.jpg', "The crew running together along a curving path", 2400, 1600),
       p(HB, '15.jpg', "Runners closing in on the camera along the path", 2400, 1600),
+    ],
+  },
+  {
+    slug: AV,
+    title: 'Academy Volleyball',
+    cat: 'Sports',
+    cover: 4,
+    intro: 'Building champions for life.',
+    photos: [
+      p(AV, '01.jpg', "Player holding the ball, ready to serve", 2400, 1600),
+      p(AV, '02.jpg', "Player rising for a tip at the net"),
+      p(AV, '03.jpg', "Teammates walking back to position between points"),
+      p(AV, '04.jpg', "Player jumping into an overhand serve"),
+      p(AV, '05.jpg', "Player tossing the ball to serve"),
+      p(AV, '06.jpg', "Both teams lined up along the end line before the match", 2400, 1600),
+      p(AV, '07.jpg', "The bench cheering on their teammates"),
+      p(AV, '08.jpg', "Players high-fiving coaches as they come off the court"),
+      p(AV, '09.jpg', "The team celebrating a point in a huddle", 2400, 1600),
+      p(AV, '10.jpg', "The team crouched in a huddle between sets", 2400, 1600),
+      p(AV, '11.jpg', "Player tossing the ball for a serve"),
+      p(AV, '12.jpg', "Player low in a ready position, waiting for the serve"),
+      p(AV, '13.jpg', "Two teammates holding hands before a rally"),
+      p(AV, '14.jpg', "Player tracking the ball high toward the ceiling"),
+      p(AV, '15.jpg', "Three teammates linking hands on the court", 2400, 1600),
+      p(AV, '16.jpg', "Player tossing the ball to serve in front of the bleachers"),
+      p(AV, '17.jpg', "Teammates celebrating as they run back onto the court"),
+      p(AV, '18.jpg', "Player leaping into a jump serve"),
+      p(AV, '19.jpg', "Teammates screaming with excitement after a point"),
+      p(AV, '20.jpg', "Player number 11 resting with hands on her hips"),
     ],
   },
 ];
