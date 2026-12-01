@@ -71,9 +71,9 @@ export const QUESTS: Quest[] = [
           photo('/media/photo-wedding.jpg', 'Wedding', 'Ximena and Michael walking down the grand staircase at San Francisco City Hall', undefined, '/gallery/ximena-michael'),
           photo('/media/photo-sports.jpg', 'Sports', 'Academy Volleyball player tossing the ball to serve', undefined, '/gallery/academy-volleyball'),
           photo('/media/photo-travel.jpg', 'Travel', 'Three kids watching the trains from a railing in Tokyo'),
-          photo('/albums/next-level-team-shoot/07.jpg', 'Headshots', 'Sarah riding piggyback on Taylor at Next Level Fitness', 'center 40%', '/gallery/next-level-team-shoot'),
+          photo('/albums/skin-refine-medspa-team-shoot/01.jpg', 'Headshots', 'Skin Refine Medspa aesthetician with long curls against a blue velvet backdrop', undefined, '/gallery/skin-refine-medspa-team-shoot'),
           photo('/media/photo-family.jpg', 'Family', 'The Shah family on a wooden bridge in autumn light', undefined, '/gallery/shah-family-shoot'),
-          photo('/media/photo-pet.jpg', 'Pet', 'Beauford, a smiling white Samoyed, on green grass'),
+          photo('/albums/chaithentic-product-shoot/01.jpg', 'Business', 'Chaithentic chai poured from a glass pot into a cup against a blue backdrop', undefined, '/gallery/chaithentic-product-shoot'),
         ],
       },
       {
