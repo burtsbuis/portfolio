@@ -47,6 +47,14 @@ export const GALLERY: GalleryItem[] = [
     "ratio": "2 / 3"
   },
   {
+    "type": "album",
+    "src": "/albums/next-level-class/03.jpg",
+    "cat": "Sports",
+    "title": "Next Level Fitness class shoot",
+    "ratio": "3 / 2",
+    "album": "next-level-class"
+  },
+  {
     "type": "film",
     "src": "/media/film-drone.mp4",
     "poster": "/media/film-drone-poster.jpg",

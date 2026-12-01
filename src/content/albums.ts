@@ -15,6 +15,7 @@ export type Album = {
 const p = (slug: string, file: string, alt: string, w = 1600, h = 2400): AlbumPhoto => ({ src: `/albums/${slug}/${file}`, w, h, alt });
 
 const NL = 'next-level-team-shoot';
+const NC = 'next-level-class';
 
 export const ALBUMS: Album[] = [
   {
@@ -34,6 +35,29 @@ export const ALBUMS: Album[] = [
       p(NL, '08.jpg', 'Sarah smiling with arms crossed'),
       p(NL, '09.jpg', 'Coach Kelvin standing tall with arms at his sides'),
       p(NL, '10.jpg', 'Coach Angie smiling, arms crossed'),
+    ],
+  },
+  {
+    slug: NC,
+    title: 'Next Level Fitness class shoot',
+    cat: 'Sports',
+    cover: 2,
+    intro: 'Action shots of a typical Next Level Fitness class.',
+    photos: [
+      p(NC, '01.jpg', 'Member in a red top pulling a resistance band'),
+      p(NC, '02.jpg', 'Leg raised high in a banded hamstring stretch'),
+      p(NC, '03.jpg', 'Wide shot of a member squatting under the Next Level sign', 2400, 1600),
+      p(NC, '04.jpg', 'Coach cheering on a member mid-set with dumbbells'),
+      p(NC, '05.jpg', 'Coach sparring with a member in a blue set'),
+      p(NC, '06.jpg', 'Member gripping a loaded barbell'),
+      p(NC, '07.jpg', 'Member pressing a weight plate overhead'),
+      p(NC, '08.jpg', 'Sarah smiling while coaching a member'),
+      p(NC, '09.jpg', 'Taylor coaching a member through a dumbbell bench press'),
+      p(NC, '10.jpg', 'Member working through a cable exercise'),
+      p(NC, '11.jpg', 'Taylor coaching a member through a squat'),
+      p(NC, '12.jpg', 'Member squatting a barbell as a coach looks on'),
+      p(NC, '13.jpg', 'Member pressing overhead under the Next Level sign'),
+      p(NC, '14.jpg', 'Coach watching a member on the bench'),
     ],
   },
 ];

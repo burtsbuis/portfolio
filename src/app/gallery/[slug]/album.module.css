@@ -55,6 +55,11 @@
 .wide {
   grid-column: 1 / -1;
 }
+.alone {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 6px);
+}
 .tile:focus-visible {
   outline-offset: -3px;
 }
@@ -135,6 +140,9 @@
   .grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
+  }
+  .alone {
+    width: 100%;
   }
   .end {
     margin-top: 80px;

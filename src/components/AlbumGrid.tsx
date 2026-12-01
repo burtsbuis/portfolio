@@ -31,6 +31,16 @@ export default function AlbumGrid({ photos, title }: { photos: AlbumPhoto[]; tit
 
   const cur = open == null ? null : photos[open];
 
+  // Portraits pair up two across; a portrait left on its own (before a wide shot or at the end) is centered.
+  const alone = new Set<number>();
+  let run: number[] = [];
+  const flush = () => {
+    if (run.length % 2) alone.add(run[run.length - 1]);
+    run = [];
+  };
+  photos.forEach((ph, i) => (ph.w > ph.h ? flush() : run.push(i)));
+  flush();
+
   return (
     <>
       <section aria-label={`${title} photos`} className={styles.grid}>
@@ -38,7 +48,7 @@ export default function AlbumGrid({ photos, title }: { photos: AlbumPhoto[]; tit
           <button
             key={ph.src}
             type="button"
-            className={`reveal ${styles.tile} ${ph.w > ph.h ? styles.wide : ''}`}
+            className={`reveal ${styles.tile} ${ph.w > ph.h ? styles.wide : ''} ${alone.has(i) ? styles.alone : ''}`}
             style={{ aspectRatio: `${ph.w} / ${ph.h}` }}
             onClick={() => setOpen(i)}
             aria-label={`Open photo ${i + 1} of ${n}: ${ph.alt}`}
