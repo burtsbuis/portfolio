@@ -23,7 +23,6 @@ export default function ContactForm() {
   const errCount = Object.values(err).filter(Boolean).length;
   const set = (k: Key, v: string) => setF((p) => ({ ...p, [k]: v }));
   const touch = (k: Key) => () => setTouched((p) => ({ ...p, [k]: true }));
-  const media = f.work === 'photo' || f.work === 'video';
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -143,8 +142,7 @@ export default function ContactForm() {
             <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14">
               <path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" />
             </svg>
-          </div>,
-          media ? <span className={styles.note}>Photo and video inquiries go straight to my production inbox.</span> : null
+          </div>
         )}
       </div>
       {field(
