@@ -57,6 +57,7 @@
   width: 80px;
 }
 .chip {
+  transition: background-color 0.15s, border-color 0.15s;
   min-height: 40px;
   padding: 0 16px;
   border: 1px solid var(--rule);
@@ -72,6 +73,12 @@
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
+}
+@media (hover: hover) {
+  .chip[aria-pressed='false']:hover {
+    border-color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
 }
 .count {
   margin-left: auto;
