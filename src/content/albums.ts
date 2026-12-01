@@ -18,6 +18,7 @@ const NL = 'next-level-team-shoot';
 const NC = 'next-level-class-shoot';
 const SF = 'shah-family-shoot';
 const CH = 'chaithentic-product-shoot';
+const GR = 'gladiator-repipe-team-shoot';
 
 export const ALBUMS: Album[] = [
   {
@@ -95,6 +96,25 @@ export const ALBUMS: Album[] = [
       p(CH, '04.jpg', "A cup of chai on a saucer surrounded by bowls of whole spices", 2400, 1600),
       p(CH, '05.jpg', "Cardamom pods and loose tea spilling from a white tin onto blue velvet"),
       p(CH, '06.jpg', "Bowls of loose chai, cardamom, cloves, and sugar on blue velvet", 2400, 1600),
+    ],
+  },
+  {
+    slug: GR,
+    title: 'Gladiator Repipe',
+    cat: 'Business',
+    cover: 0,
+    intro: 'The modern day gladiator for all your plumbing needs.',
+    photos: [
+      p(GR, '01.jpg', "Plumber feeding a hose down a sewer cleanout beside an orange jetter"),
+      p(GR, '02.jpg', "Plumber smiling as he brazes copper pipe with a torch"),
+      p(GR, '03.jpg', "Team member walking across the yard toward the Gladiator Repipe vans", 2400, 1600),
+      p(GR, '04.jpg', "The green Gladiator Repipe van fleet parked under the carport", 2400, 1600),
+      p(GR, '05.jpg', "Close-up of a van door: Plumbing Excellence, All In One Place, with a Diamond Certified badge", 2400, 1600),
+      p(GR, '06.jpg', "Two plumbers servicing a wall-mounted tankless water heater", 2400, 1600),
+      p(GR, '07.jpg', "Office team member smiling on the phone at her desk"),
+      p(GR, '08.jpg', "Technician in the driver\u2019s seat of a Gladiator Repipe van"),
+      p(GR, '09.jpg', "The team in a morning meeting at the whiteboard", 2400, 1600),
+      p(GR, '10.jpg', "The full Gladiator Repipe team in front of the vans", 2400, 1600),
     ],
   },
 ];

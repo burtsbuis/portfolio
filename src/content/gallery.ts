@@ -181,5 +181,13 @@ export const GALLERY: GalleryItem[] = [
     "title": "Chaithentic",
     "ratio": "2 / 3",
     "album": "chaithentic-product-shoot"
+  },
+  {
+    "type": "album",
+    "src": "/albums/gladiator-repipe-team-shoot/01.jpg",
+    "cat": "Business",
+    "title": "Gladiator Repipe",
+    "ratio": "2 / 3",
+    "album": "gladiator-repipe-team-shoot"
   }
 ];
