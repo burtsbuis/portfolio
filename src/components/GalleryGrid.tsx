@@ -54,9 +54,6 @@ export default function GalleryGrid() {
         <div role="group" aria-label="Filter by category" className={styles.filterRow}>
           <span className={styles.filterLabel}>Category</span>
           {cats.map((c) => chip(c, cat === c, () => setCat(c)))}
-          <span aria-live="polite" className={styles.count}>
-            {shown.length} {shown.length === 1 ? 'piece' : 'pieces'}
-          </span>
         </div>
         {/* Mobile: the same two filters as compact dropdowns */}
         <div className={styles.dropdowns}>
@@ -86,10 +83,10 @@ export default function GalleryGrid() {
             </select>
             {CHEVRON}
           </label>
-          <span aria-live="polite" className={styles.count}>
-            {shown.length} {shown.length === 1 ? 'piece' : 'pieces'}
-          </span>
         </div>
+        <span aria-live="polite" className="sr-only">
+          Showing {shown.length} {shown.length === 1 ? 'item' : 'items'}
+        </span>
       </section>
 
       {shown.length ? (
