@@ -582,6 +582,16 @@
   text-align: left;
   cursor: pointer;
 }
+/* Same hover as the old card links (text turns the link color, arrow nudges); mouse only, so taps don't stick */
+@media (hover: hover) {
+  .caseBtn:hover {
+    color: var(--link-hover);
+  }
+}
+.caseBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
 .story {
   width: min(92vw, 560px);
   box-sizing: border-box;
