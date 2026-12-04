@@ -69,8 +69,8 @@ export default function Home() {
             Case studies<span className="dot">.</span>
           </h2>
           <div className={styles.stickyCta}>
-            <Link href="/resume" className="btn btn-p">
-              View resume <span className="arr" aria-hidden="true">→</span>
+            <Link href="/about" className="btn btn-p">
+              About me <span className="arr" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

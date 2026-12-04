@@ -17,7 +17,7 @@ function remembered() {
 }
 
 /** "Download PDF" button that asks for an email first, then starts the download. */
-export default function ResumeDownload({ jend }: { jend?: boolean }) {
+export default function ResumeDownload({ jend, variant = 'button', label = 'Download PDF' }: { jend?: boolean; variant?: 'button' | 'link'; label?: string }) {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState(''); // honeypot
@@ -60,8 +60,14 @@ export default function ResumeDownload({ jend }: { jend?: boolean }) {
 
   return (
     <>
-      <button type="button" className="btn btn-p" data-jend={jend ? '1' : undefined} style={jend ? { marginTop: 24 } : undefined} onClick={start}>
-        Download PDF <span aria-hidden="true">↓</span>
+      <button
+        type="button"
+        className={variant === 'link' ? styles.trigger : 'btn btn-p'}
+        data-jend={jend ? '1' : undefined}
+        style={jend ? { marginTop: 24 } : undefined}
+        onClick={start}
+      >
+        {label} <span aria-hidden="true">↓</span>
       </button>
       {open ? (
         <Overlay label="Download resume" closeLabel="Close" onClose={() => setOpen(false)}>

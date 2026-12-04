@@ -74,3 +74,23 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Text-link style trigger */
+.trigger {
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .trigger:hover {
+    color: var(--link-hover);
+  }
+}

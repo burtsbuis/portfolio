@@ -1,0 +1,134 @@
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 48px 64px;
+  align-items: end;
+  padding: 56px 0 64px;
+  border-bottom: 1px solid var(--ink);
+}
+.portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--tile);
+  overflow: hidden;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 700px;
+}
+.text h1 {
+  margin-bottom: 4px;
+  font-size: clamp(48px, 7vw, 104px);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  font-weight: 600;
+}
+.text p {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--body);
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  padding-top: 8px;
+}
+
+.sec {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 64px;
+  padding: 56px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.secHead {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 112px;
+  column-gap: 24px;
+  row-gap: 4px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+.row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.name {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.role {
+  font-size: 16px;
+  color: var(--muted);
+}
+.years {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  text-align: right;
+}
+
+.along {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 72px 0 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 88px 0 96px;
+}
+.end h2 {
+  font-size: clamp(36px, 5vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+  max-width: 900px;
+}
+
+@media (max-width: 720px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 40px;
+  }
+  .portrait {
+    max-width: 240px;
+  }
+  .sec {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .role {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .text p {
+    font-size: 17px;
+  }
+}

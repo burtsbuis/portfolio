@@ -35,7 +35,7 @@ export default function SiteHeader() {
   }, [open]);
 
   const current = (href: string) =>
-    (href === '/resume' && pathname === '/resume') ||
+    (href === '/about' && pathname === '/about') ||
     (href === '/contact' && pathname === '/contact') ||
     (href === '/#work' && pathname.startsWith('/work')) ||
     (href === '/gallery' && pathname.startsWith('/gallery'));

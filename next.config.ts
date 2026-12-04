@@ -10,7 +10,11 @@ const nextConfig: NextConfig = {
   },
   // Renamed album pages keep working at their old addresses.
   async redirects() {
-    return [{ source: '/gallery/next-level-class', destination: '/gallery/next-level-class-shoot', permanent: true }];
+    return [
+      { source: '/gallery/next-level-class', destination: '/gallery/next-level-class-shoot', permanent: true },
+      // The resume page became the About page.
+      { source: '/resume', destination: '/about', permanent: true },
+    ];
   },
 };
 

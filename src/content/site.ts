@@ -11,6 +11,6 @@ export const NAV = [
   { label: 'Work', href: '/#work' },
   { label: 'Side quests', href: '/#side-quests' },
   { label: 'Gallery', href: '/gallery' },
-  { label: 'Resume', href: '/resume' },
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];
