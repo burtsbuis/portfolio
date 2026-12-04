@@ -27,6 +27,7 @@ const AV = 'academy-volleyball';
 const XM = 'ximena-michael';
 const MV = 'mountain-view-volleyball-club';
 const JP = 'japan-2025';
+const IS = 'iceland';
 
 export const ALBUMS: Album[] = [
   {
@@ -268,6 +269,29 @@ export const ALBUMS: Album[] = [
       p(JP, '16.jpg', "The Asahi Super Dry billboard glowing over Dotonbori at dusk"),
       p(JP, '17.jpg', "Kelvin’s wife walking down a lantern-lit alley in Osaka at night"),
       p(JP, '18.jpg', "A packed covered shopping street in Osaka under a green traffic light"),
+    ],
+  },
+  {
+    slug: IS,
+    title: 'Iceland',
+    cat: 'Travel',
+    cover: 9,
+    intro: 'You can’t spell “Iceland” without “ice.”',
+    photos: [
+      p(IS, '01.jpg', "An empty road curving between snowy mountains and the coast", 2400, 1600),
+      p(IS, '02.jpg', "A couple bundled up on the black sand beach at Reynisfjara, sea stacks behind them"),
+      p(IS, '03.jpg', "A traveler in a beanie leaning on a white 4x4 below a snowy mountain"),
+      p(IS, '04.jpg', "Gullfoss waterfall half frozen in a snowy canyon", 2400, 1600),
+      p(IS, '05.jpg', "A traveler flying a drone on a frosty path, in black and white", 2400, 1600),
+      p(IS, '06.jpg', "Colorful houses with snowy roofs in Reykjavik under a blue sky"),
+      p(IS, '07.jpg', "Hallgrímskirkja church and the Leif Erikson statue, in black and white"),
+      p(IS, '08.jpg', "A dark timber lodge on a snowy hillside as the sun breaks through", 2400, 1600),
+      p(IS, '09.jpg', "Loaves of fresh bread on a counter in a greenhouse restaurant", 2400, 1600),
+      p(IS, '10.jpg', "A Baldursgata street sign in Reykjavik, in black and white"),
+      p(IS, '11.jpg', "A window at The Retreat at Blue Lagoon looking out on snow, lava rock, and milky blue water"),
+      p(IS, '12.jpg', "A snowy parking lot at dusk beside a glowing greenhouse", 2400, 1600),
+      p(IS, '13.jpg', "A frozen waterfall and icy pool in a rocky gorge", 2400, 1600),
+      p(IS, '14.jpg', "Swimming in the milky blue water of the Blue Lagoon"),
     ],
   },
 ];

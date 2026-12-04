@@ -184,6 +184,14 @@ export const GALLERY: GalleryItem[] = [
   },
   {
     "type": "album",
+    "src": "/albums/iceland/10.jpg",
+    "cat": "Travel",
+    "title": "Iceland",
+    "ratio": "2 / 3",
+    "album": "iceland"
+  },
+  {
+    "type": "album",
     "src": "/albums/chaithentic-product-shoot/01.jpg",
     "cat": "Business",
     "title": "Chaithentic",
