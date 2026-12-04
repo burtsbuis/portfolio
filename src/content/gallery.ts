@@ -184,7 +184,7 @@ export const GALLERY: GalleryItem[] = [
   },
   {
     "type": "album",
-    "src": "/albums/iceland/11.jpg",
+    "src": "/albums/iceland/is-11.jpg",
     "cat": "Travel",
     "title": "Iceland",
     "ratio": "2 / 3",
