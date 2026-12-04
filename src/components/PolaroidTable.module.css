@@ -1,5 +1,8 @@
 .stage {
   position: relative;
+  /* keep the cards' own stacking (and the hover lift) below the sticky header */
+  isolation: isolate;
+  z-index: 0;
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
