@@ -4,12 +4,13 @@ import { CASE_CARDS } from '@/content/home';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
-import { formatPhone, validate, WORK_TYPES, MIN_MESSAGE, type ContactFields } from '@/lib/contact';
+import { suggestEmail, tidyPhone, validate, WORK_TYPES, MIN_MESSAGE, type ContactFields } from '@/lib/contact';
 import { takeProof, warmProof } from '@/lib/proof';
 import styles from '@/app/contact/contact.module.css';
 
 const EMPTY: ContactFields = { name: '', email: '', phone: '', work: '', msg: '' };
 type Key = keyof ContactFields;
+const ORDER: Key[] = ['name', 'email', 'phone', 'work', 'msg'];
 
 export default function ContactForm() {
   const params = useSearchParams();
@@ -27,7 +28,15 @@ export default function ContactForm() {
   const [company, setCompany] = useState(''); // honeypot
   const [errMsg, setErrMsg] = useState('');
 
+  // The message box grows with what they type (up to a cap, then it scrolls).
+  const grow = (el: HTMLTextAreaElement | null) => {
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight + 2}px`;
+  };
+
   const err = validate(f);
+  const emailFix = touched.email && !err.email ? suggestEmail(f.email) : null;
   const msgLen = f.msg.trim().length;
   const show = (k: Key) => ((k === 'msg' && msgLen > 0 && msgLen < MIN_MESSAGE) || tried || touched[k] ? err[k] || '' : '');
   const errCount = Object.values(err).filter(Boolean).length;
@@ -38,6 +47,9 @@ export default function ContactForm() {
     e.preventDefault();
     if (errCount) {
       setTried(true);
+      // Take them straight to the first field that needs attention.
+      const first = ORDER.find((k) => err[k]);
+      if (first) document.getElementById(first)?.focus();
       return;
     }
     setStatus('sending');
@@ -84,14 +96,7 @@ export default function ContactForm() {
     <div className={styles.field}>
       <label htmlFor={k} className={styles.lbl}>
         {label}
-        {required ? (
-          <span aria-hidden="true" className="dot">
-            {' '}
-            *
-          </span>
-        ) : (
-          <span className={styles.optional}> (optional)</span>
-        )}
+        {required ? null : <span className={styles.optional}> (optional)</span>}
       </label>
       {control}
       {extra}
@@ -123,7 +128,12 @@ export default function ContactForm() {
           'email',
           'Email',
           true,
-          <input {...common('email')} type="email" autoComplete="email" required aria-required placeholder="name@domain.com" onChange={(e) => set('email', e.target.value)} />
+          <input {...common('email')} type="email" autoComplete="email" required aria-required placeholder="name@domain.com" onChange={(e) => set('email', e.target.value)} />,
+          emailFix ? (
+            <button type="button" className={styles.suggest} onClick={() => set('email', emailFix)}>
+              Did you mean <strong>{emailFix}</strong>?
+            </button>
+          ) : null
         )}
       </div>
       <div className={styles.pair}>
@@ -134,11 +144,15 @@ export default function ContactForm() {
           <input
             {...common('phone')}
             type="tel"
-            inputMode="numeric"
-            autoComplete="tel-national"
-            maxLength={16}
+            inputMode="tel"
+            autoComplete="tel"
+            maxLength={40}
             placeholder="408-555-0123"
-            onChange={(e) => set('phone', formatPhone(e.target.value))}
+            onChange={(e) => set('phone', e.target.value)}
+            onBlur={() => {
+              set('phone', tidyPhone(f.phone));
+              touch('phone')();
+            }}
           />
         )}
         {field(
@@ -166,11 +180,15 @@ export default function ContactForm() {
         true,
         <textarea
           {...common('msg')}
+          ref={grow}
           rows={7}
           required
           aria-required
           placeholder="What you need, when you need it, and anything else that helps."
-          onChange={(e) => set('msg', e.target.value)}
+          onChange={(e) => {
+            set('msg', e.target.value);
+            grow(e.target);
+          }}
         />
       )}
       <div className={styles.hp} aria-hidden="true">
@@ -179,10 +197,6 @@ export default function ContactForm() {
       </div>
       <div className={styles.actions}>
         <span className={styles.note}>
-          <span aria-hidden="true" className="dot">
-            *
-          </span>{' '}
-          Required ·{' '}
           <Link href="/privacy" className={styles.noteLink}>
             Privacy
           </Link>

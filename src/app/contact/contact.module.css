@@ -99,6 +99,26 @@
 textarea.input {
   resize: vertical;
   line-height: 1.5;
+  min-height: 180px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.suggest {
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.suggest strong {
+  font-weight: 600;
 }
 .invalid {
   border-color: var(--err);

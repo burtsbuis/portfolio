@@ -1,4 +1,4 @@
-import { inboxFor, validate, WORK_TYPES, type ContactFields } from '@/lib/contact';
+import { inboxFor, validate, WORK_TYPES, type ContactFields, parsePhone } from '@/lib/contact';
 import { INBOX_MAIN, INBOX_MEDIA } from '@/lib/inboxes';
 import { verifyProof } from '@/lib/altcha';
 import { env, sendMail, supabaseCountRecent, supabaseInsert } from '@/lib/server';
@@ -24,12 +24,14 @@ export async function POST(req: Request) {
   const f: ContactFields = {
     name: String(body.name || '').slice(0, 200),
     email: String(body.email || '').slice(0, 200),
-    phone: String(body.phone || '').slice(0, 20),
+    phone: String(body.phone || '').slice(0, 40),
     work: String(body.work || ''),
     msg: String(body.msg || '').slice(0, 5000),
   };
   const errors = validate(f);
   if (Object.keys(errors).length) return Response.json({ ok: false, errors }, { status: 422 });
+  // Store phone numbers in one consistent format, however they were typed.
+  f.phone = parsePhone(f.phone)?.display ?? '';
 
   // Proof-of-work: stops scripted submissions.
   if (!(await verifyProof(body.proof))) {
