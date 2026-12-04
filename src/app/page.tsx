@@ -66,7 +66,7 @@ export default function Home() {
       <section className={styles.work}>
         <div className={styles.csHead}>
           <h2 id="work" className={styles.h2}>
-            Case studies<span className="dot">.</span>
+            Featured work<span className="dot">.</span>
           </h2>
           <div className={styles.stickyCta}>
             <Link href="/about" className="btn btn-p">
