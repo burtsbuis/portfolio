@@ -1,8 +1,8 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import CaseCards from '@/components/CaseCards';
 import CountUp from '@/components/CountUp';
 import MediaGrid from '@/components/MediaGrid';
-import { CASE_CARDS, LOGOS, QUESTS, STATS } from '@/content/home';
+import { LOGOS, QUESTS, STATS } from '@/content/home';
 import { SITE } from '@/content/site';
 import styles from './home.module.css';
 
@@ -74,44 +74,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className={styles.cases}>
-          {CASE_CARDS.map((c) => (
-            <Link key={c.href} href={c.href} className={`reveal ${styles.case}`}>
-              <div className={styles.caseShot}>
-                <Image src={c.shot} alt={c.shotAlt} fill sizes="(max-width: 900px) 100vw, 60vw" style={{ objectFit: 'cover', objectPosition: 'top center' }} />
-                <span className={styles.company}>{c.company}</span>
-                <div className="plate">
-                  <span className={`plate-num ${styles.caseMetric}`}>{c.metric}</span>
-                  <span className={styles.caseMetricLabel}>{c.metricLabel}</span>
-                </div>
-              </div>
-              <div className={styles.caseText}>
-                <span className={styles.caseN}>{c.n}</span>
-                <h3>
-                  {c.headline}
-                  <span className="dot">.</span>
-                </h3>
-                <dl className={styles.dl3}>
-                  <div>
-                    <dt>Company</dt>
-                    <dd>{c.company}</dd>
-                  </div>
-                  <div>
-                    <dt>Industry</dt>
-                    <dd>{c.industry}</dd>
-                  </div>
-                  <div>
-                    <dt>Role</dt>
-                    <dd>{c.role}</dd>
-                  </div>
-                </dl>
-                <span className={styles.read}>
-                  Read case study <span className="arr" aria-hidden="true">→</span>
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <CaseCards />
       </section>
 
       <section className={styles.quests}>

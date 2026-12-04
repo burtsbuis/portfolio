@@ -25,7 +25,7 @@ export default function NotFound() {
         <Link href="/" className="btn btn-p">
           Back home
         </Link>
-        <Link href="/work/meta" className="btn btn-s">
+        <Link href="/#work" className="btn btn-s">
           See the work <span className="arr" aria-hidden="true">→</span>
         </Link>
       </div>

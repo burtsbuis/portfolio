@@ -1,5 +1,6 @@
 'use client';
 
+import { CASE_CARDS } from '@/content/home';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
@@ -13,7 +14,13 @@ type Key = keyof ContactFields;
 export default function ContactForm() {
   const params = useSearchParams();
   const preset = params.get('work') || '';
-  const [f, setF] = useState<ContactFields>({ ...EMPTY, work: WORK_TYPES.some((w) => w.value === preset) ? preset : '' });
+  // From a Featured work pop-up: start the message with which story they want.
+  const story = CASE_CARDS.find((c) => c.slug === params.get('story'));
+  const [f, setF] = useState<ContactFields>({
+    ...EMPTY,
+    work: WORK_TYPES.some((w) => w.value === preset) ? preset : '',
+    msg: story ? `Hi Kelvin, I’d love the full story on your ${story.company} work.` : '',
+  });
   const [touched, setTouched] = useState<Partial<Record<Key, boolean>>>({});
   const [tried, setTried] = useState(false);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');

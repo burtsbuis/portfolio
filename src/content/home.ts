@@ -7,16 +7,16 @@ export const LOGOS = [
 ];
 
 export const STATS = [
-  { value: '~$600K', label: 'est. incremental annual revenue from a website launch and test', src: 'Meta' },
+  { value: '+4%', label: 'advertiser click-through from a website launch and test', src: 'Meta' },
   { value: '+155%', label: 'increase in non-branded organic traffic by month five', src: 'Instawork' },
   { value: '6.6×', label: 'ROI from a systematic CRO program', src: 'BILL' },
   { value: '4', label: 'successful website migrations', src: 'Career to date' },
 ];
 
 export const CASE_CARDS = [
-  { n: '01', href: '/work/meta', company: 'Meta', industry: 'Advertising', role: 'Web Marketing Manager', metric: '+4%', metricLabel: 'advertiser click-through', shot: '/media/shot-meta.jpg', shotAlt: 'Meta for Business Opportunity score landing page', headline: 'Launching Opportunity Score: +4% advertiser CTR and ~$600K in est. annual revenue' },
-  { n: '02', href: '/work/instawork', company: 'Instawork', industry: 'Staffing marketplace', role: 'Senior Web Marketing Manager', metric: '20%', metricLabel: 'of total inbound MQLs', shot: '/media/shot-instawork.jpg', shotAlt: 'Instawork programmatic location page for New York City', headline: 'Programmatic SEO that grew non-branded traffic 155% by month five, driving 20% of inbound MQLs' },
-  { n: '03', href: '/work/bill', company: 'BILL', industry: 'Fintech', role: 'Senior Web Marketing Manager', metric: '6.6×', metricLabel: 'return on investment', shot: '/media/shot-bill.jpg', shotAlt: 'BILL homepage hero', headline: 'A systematic CRO program that returned 6.6× ROI' },
+  { n: '01', slug: 'meta', company: 'Meta', industry: 'Advertising', role: 'Web Marketing Manager', metric: '+4%', metricLabel: 'advertiser click-through', shot: '/media/shot-meta.jpg', shotAlt: 'Meta for Business Opportunity score landing page', headline: 'Launching Opportunity Score: +4% advertiser click-through', summary: 'A cross-channel campaign needed a web destination. I pushed past the brief and designed a test that brought the offer to where advertisers already were.' },
+  { n: '02', slug: 'instawork', company: 'Instawork', industry: 'Staffing marketplace', role: 'Senior Web Marketing Manager', metric: '20%', metricLabel: 'of total inbound MQLs', shot: '/media/shot-instawork.jpg', shotAlt: 'Instawork programmatic location page for New York City', headline: 'Programmatic SEO that grew non-branded traffic 155% by month five, driving 20% of inbound MQLs', summary: 'Sales calls showed that buyers search by location. I turned that insight into about 500 landing pages in roughly six weeks.' },
+  { n: '03', slug: 'bill', company: 'BILL', industry: 'Fintech', role: 'Senior Web Marketing Manager', metric: '6.6×', metricLabel: 'return on investment', shot: '/media/shot-bill.jpg', shotAlt: 'BILL homepage hero', headline: 'A systematic CRO program that returned 6.6× ROI', summary: 'I ran BILL’s CRO program end to end, testing messaging, page structure, and the paths to conversion for each audience. 6.6× is the return measured across the time I owned it.' },
 ];
 
 export type Media =

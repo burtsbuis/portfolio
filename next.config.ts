@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
       { source: '/gallery/next-level-class', destination: '/gallery/next-level-class-shoot', permanent: true },
       // The resume page became the About page.
       { source: '/resume', destination: '/about', permanent: true },
+      // Case study pages were retired; their summaries live in Featured work on the homepage.
+      { source: '/work/:slug', destination: '/#work', permanent: true },
     ];
   },
 };
