@@ -2,7 +2,8 @@
   padding: 40px 0 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 56px 80px;
+  justify-content: space-between;
+  gap: 56px clamp(64px, 8vw, 140px);
   align-items: flex-start;
 }
 .intro {
@@ -43,8 +44,13 @@
   width: 110px;
 }
 .formCol {
-  flex: 1.4 1 520px;
+  flex: 0 1 600px;
   min-width: 0;
+}
+@media (max-width: 1180px) {
+  .formCol {
+    flex-basis: 100%;
+  }
 }
 
 .form {
