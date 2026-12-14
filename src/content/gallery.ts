@@ -87,6 +87,15 @@ export const GALLERY: GalleryItem[] = [
     "vimeo": "1251424164/34720d6690"
   },
   {
+    "type": "film",
+    "src": "/media/film-alexander.mp4",
+    "poster": "/media/film-alexander-poster.jpg",
+    "cat": "Family",
+    "title": "to you, my son",
+    "ratio": "16 / 9",
+    "vimeo": "1255253084/80eb8f48e2"
+  },
+  {
     "type": "album",
     "src": "/albums/shah-family-shoot/01.jpg",
     "cat": "Family",
@@ -102,15 +111,6 @@ export const GALLERY: GalleryItem[] = [
     "title": "Pink or blue, we can't wait to meet you",
     "ratio": "9 / 16",
     "vimeo": "1251801776/84cde2a5e9"
-  },
-  {
-    "type": "film",
-    "src": "/media/film-alexander.mp4",
-    "poster": "/media/film-alexander-poster.jpg",
-    "cat": "Family",
-    "title": "to you, my son",
-    "ratio": "16 / 9",
-    "vimeo": "1255253084/80eb8f48e2"
   },
   {
     "type": "film",
